@@ -9,7 +9,7 @@ export type LeadState =
   | { status: "error"; message: string; fieldErrors?: Record<string, string> }
   | { status: "success"; id: string };
 
-const VISIBLE_FIELDS = new Set(["name", "email", "phone", "company", "city", "message", "equipment", "operation", "timeline", "consent"]);
+const VISIBLE_FIELDS = new Set(["name", "email", "phone", "company", "city", "message", "equipment", "operation", "timeline", "consent", "cep", "specialty", "cnpj", "serial", "profile"]);
 
 /**
  * Server action compartilhada por todos os formulários (orçamento, contato,

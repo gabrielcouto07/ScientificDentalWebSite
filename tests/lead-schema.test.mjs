@@ -26,3 +26,12 @@ test("consentimento explícito e limites da mensagem são obrigatórios", () => 
   assert.equal(leadSchema.safeParse({ ...contact, message: "x".repeat(2001) }).success, false);
   for (const kind of ["contato", "suporte", "produto"]) assert.equal(leadSchema.safeParse({ ...contact, kind }).success, true);
 });
+
+test("Encontre um Morita exige CEP; acesso à Área do Cliente exige CNPJ válido e empresa", () => {
+  assert.equal(leadSchema.safeParse({ ...contact, kind: "morita" }).success, false);
+  assert.equal(leadSchema.safeParse({ ...contact, kind: "morita", cep: "30575-831" }).success, true);
+  const acesso = { ...contact, kind: "acesso", company: "Clínica Teste" };
+  assert.equal(leadSchema.safeParse({ ...acesso, cnpj: "11.111.111/1111-11" }).success, false);
+  assert.equal(leadSchema.safeParse({ ...acesso, cnpj: "11.222.333/0001-81" }).success, true);
+  assert.equal(leadSchema.safeParse({ ...acesso, cnpj: "11.222.333/0001-81", company: "" }).success, false);
+});

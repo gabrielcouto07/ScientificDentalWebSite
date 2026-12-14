@@ -333,3 +333,170 @@ Itens repetidos em várias telas podem receber uma resposta única. Os caminhos 
 - Menções que apenas explicam a convenção de marcação não são pendências. Campos `verificar` dos schemas também são estrutura de dados, não perguntas.
 
 Inventário: 110 itens factuais de conteúdo/comentários, além das quatro decisões operacionais acima. Nenhum marcador factual foi removido como se estivesse confirmado sem evidência.
+
+## Rodada de 11/12/2026 — Brandbook V1, Briefing v2 e Portal de Conteúdo
+
+Itens criados no rascunho completo ("bruto") das novidades do briefing. Tudo abaixo está no site como estrutura ou texto provisório e precisa de confirmação ou material do cliente.
+
+### Catálogo, comparativo e downloads
+
+
+As cinco páginas abaixo foram criadas só com o descritivo do briefing. Ficha técnica, fotos e ANVISA estão como "Sob consulta" / placeholder "Imagem em breve" (`public/images/products/imagem-em-breve.jpg`).
+
+### 3D Accuitomo 170
+
+- [ ] Ficha técnica oficial (FOV, voxel, tempos de varredura, configurações) para preencher a página e o comparativo `/produtos/comparar`. — `content/products/3d-accuitomo-170.json` (`verificar`).
+- [ ] Foto oficial em alta resolução. — `content/products/3d-accuitomo-170.json` (`image`).
+- [ ] Confirmar se o modelo segue em linha de venda no Brasil e o registro ANVISA. — `content/products/3d-accuitomo-170.json` (`verificar`).
+
+Resposta / documento: ____________________
+
+### Veraview IC5 HD
+
+- [ ] Ficha técnica (programas panorâmicos, tempos, versões com/sem ceph), foto e ANVISA. — `content/products/veraview-ic5-hd.json` (`verificar`).
+
+Resposta / documento: ____________________
+
+### i-Dixel
+
+- [ ] Requisitos mínimos de computador e licenciamento; captura de tela oficial. — `content/products/i-dixel.json` (`verificar`).
+- [ ] Confirmar se é vendido avulso ou só com o equipamento, e se o i-Dixel Web entra no escopo. — `content/products/i-dixel.json` (`sections[0].verificar`).
+
+Resposta / documento: ____________________
+
+### AdvErl EVO
+
+- [ ] Ficha técnica, foto, ANVISA e indicações clínicas a comunicar (briefing cita Implantodontia). — `content/products/adverl-evo.json` (`verificar`).
+- [ ] Nova categoria "Laser odontológico" (`/produtos/laser`) criada para ele. Confirmar nome. — `content/categories.json`.
+
+Resposta / documento: ____________________
+
+### iX (sensor intraoral)
+
+- [ ] Briefing lista o iX em "Endodontia"; o site o colocou em "Intraoral". Confirmar a categoria. — `content/products/sensor-ix.json` (`verificar`).
+- [ ] Tamanhos de sensor, conexão, software compatível, foto e ANVISA. — `content/products/sensor-ix.json` (`verificar`).
+
+Resposta / documento: ____________________
+
+### Tri Auto ZX2
+
+- [ ] Briefing chama o produto de "Tri Auto ZX2+". Confirmar se o modelo vendido hoje é o ZX2+ e atualizar nome, fotos e ficha. — `content/products/tri-auto-zx-2.json` (`verificar`).
+
+Resposta / documento: ____________________
+
+## Catálogo — estrutura
+
+- [ ] Agrupamento do briefing aplicado acima das categorias: "Imagem e equipamentos · J. Morita" (Imagem 3D e panorâmica, Endodontia, Laser) e "Consumíveis · Carestream e linha Scientific" (Intraoral, Insumos e impressão, Proteção e acessórios). "Intraoral" mistura o sensor iX (J. Morita) com filmes Carestream; confirmar onde deve ficar. — `content/categories.json` (`group`), `components/product/category-groups.ts`.
+  Resposta: ____________________
+- [ ] Comparativo de tomógrafos (`/produtos/comparar`): X800 e R100 vêm das fichas já publicadas; o Accuitomo aparece "Sob consulta" até chegar a ficha. O R100 não tem a lista de FOV cadastrada, então as linhas de FOV dele também aparecem "Sob consulta". — `content/products/veraviewepocs-3d.json` (`fovs`).
+  Resposta: ____________________
+- [ ] Opções novas no passo 1 do orçamento (Accuitomo 170, Panorâmico IC5 HD, Laser AdvErl EVO, Sensor iX). Confirmar rótulos. — `content/forms.json` (`equipment`).
+  Resposta: ____________________
+
+## Downloads (`/downloads`)
+
+- [ ] Hoje só existe um arquivo publicado (Catálogo Veraview X800). Enviar casos clínicos em PDF, manuais do operador públicos, folders e materiais de treinamento públicos, indicando o equipamento de cada um. Cadastro em `content/downloads.json` (tipos: case, manual, folder, treinamento, software, institucional). Manuais técnicos, firmware e drivers ficam para a Área do Cliente.
+  Resposta / documento: ____________________
+
+### Institucional, home, eventos e rodapé
+
+
+- [ ] Selo "20 anos": o briefing (maio/2026) pede o selo com "20 anos"; pela entrada na odontologia (2005), em 2026 a contagem já é 21, e os números calculados da home e do Sobre nós mostram 21. Confirmar o texto do selo, até quando ele fica no ar e se deve aparecer no favicon. — `content/site.json` (`anniversary`), `components/site/AnniversarySeal.tsx`.
+  Resposta: ____________________
+- [ ] Linha do tempo: o ano de fundação do grupo (1977) e o ano em que a J. Morita passou a indicar a Scientific Dental estão marcados como "Data a confirmar". Enviar os marcos reais da história de 20 anos. — `content/site.json` (`timeline`), `app/a-scientific/page.tsx`.
+  Resposta: ____________________
+- [ ] Premiações: confirmar o nome exato e os anos dos prêmios Carestream; confirmar o texto do bicampeonato J. Morita; enviar fotos de troféus e certificados (hoje aparece um ícone no lugar). — `content/site.json` (`awards`), `app/a-scientific/page.tsx`.
+  Resposta: ____________________
+- [ ] Fotos da sede e da equipe: o espaço está reservado em "Sede em Belo Horizonte"; não usamos banco de imagens. Enviar fotos ou confirmar que a seção fica só com o mapa. — `app/a-scientific/page.tsx` (comentário "ESPAÇO RESERVADO").
+  Resposta: ____________________
+- [ ] Site oficial da Carestream a indicar (Carestream Health ou Carestream Dental). Hoje o link aponta para carestream.com. — `app/a-scientific/page.tsx`, `components/home/MoritaNotice.tsx` (`VERIFICAR`).
+  Resposta: ____________________
+- [ ] Logos oficiais da J. Morita e da Carestream, com autorização de uso, para substituir os nomes em texto em "Marcas que representamos". — `components/home/MoritaNotice.tsx`.
+  Resposta: ____________________
+- [ ] Mapa incorporado do Google: carrega cookies de terceiros. Confirmar com o jurídico se exige consentimento prévio (alternativa: imagem estática + link "Como chegar"). — `components/ui/MapEmbed.tsx`, usado em `app/a-scientific/page.tsx`.
+  Resposta: ____________________
+- [ ] Agenda de eventos: `content/events.json` está vazio de propósito (nenhum evento foi inventado). Enviar os eventos de 2027 (congressos, aulas abertas, Morita Day) com data, cidade, local e link de inscrição. O formato está documentado em `app/eventos/page.tsx`. Enquanto vazio, home e /eventos mostram "Agenda em atualização" com botão de WhatsApp.
+  Resposta: ____________________
+- [ ] Cases clínicos em destaque: a home usa as imagens clínicas da página do Veraview X800 (material J. Morita) e os três casos já publicados (em inglês). Enviar casos de clientes brasileiros, com autorização, para substituir. — `components/home/ClinicalCases.tsx`, `app/page.tsx`.
+  Resposta: ____________________
+- [ ] Comunidades: os textos dos cartões da home foram redigidos a partir do briefing §5.6.4; sem os links de convite, o botão "Pedir para participar" abre o WhatsApp comercial. — `content/site.json` (`communities`), `components/home/CommunitiesCta.tsx`.
+  Resposta: ____________________
+- [ ] Diferenciais da home: o texto "Instalação, manutenção preventiva e corretiva e calibração com técnicos próprios" segue o briefing §5.6.1; confirmar escopo. — `components/home/TrustBand.tsx`.
+  Resposta: ____________________
+
+### Suporte, Encontre um Morita, Área do Cliente e assistente
+
+
+### Suporte técnico
+
+- [ ] Escopo e condições dos quatro serviços (instalação, preventiva, corretiva, calibração), redigidos a partir do briefing §5.6.1. — `content/site.json` (`services`), exibidos em `app/suporte/page.tsx#tecnico`.
+  Resposta: ____________________
+- [ ] FAQ por equipamento: os grupos Veraview X800, Veraviewepocs 3D R100, 3D Accuitomo 170, i-Dixel, Tri Auto ZX2, Root ZX mini e Impressoras DryView estão vazios e aparecem como "em preparação". Enviar perguntas e respostas validadas pela coordenação de assistência. — `content/faq.json`.
+  Resposta / documento: ____________________
+- [ ] FAQ geral: confirmar "Quais informações devo ter em mãos?" e o atendimento de equipamentos J. Morita comprados antes do encerramento da J. Morita Brasil (ambos com `verificar: true`). — `content/faq.json` (grupo `geral`).
+  Resposta: ____________________
+
+### OneVolumeViewer e Hub ConnectTech
+
+- [ ] Enviar o instalador ou o link oficial de download do OneVolumeViewer. Hoje o cartão mostra "Link de download em preparação" e encaminha ao WhatsApp. — `content/site.json` (`oneVolumeViewer.downloadUrl`), `app/suporte/onevolumeviewer/page.tsx`.
+  Resposta: ____________________
+- [ ] Enviar os cases (volumes de demonstração) para visualização. Eles entram em Downloads com tipo `case`. — `content/downloads.json`.
+  Resposta / arquivos: ____________________
+- [ ] Texto oficial sobre o Hub ConnectTech: o que é, quem acessa e como contratar. O texto atual é provisório e genérico. — `app/suporte/onevolumeviewer/page.tsx#hub` (comentário VERIFICAR).
+  Resposta: ____________________
+
+### Comercial e comunidades
+
+- [ ] Links de convite das comunidades de WhatsApp (Radiologistas; Especialidades Odontológicas). Sem link, o botão "Pedir para participar" abre uma conversa no WhatsApp comercial. — `content/site.json` (`communities[].url`); exibidos em `/suporte/comunidades` e `/suporte/comercial`.
+  Resposta: ____________________
+- [ ] Confirmar os públicos e as descrições das duas comunidades. — `content/site.json` (`communities`).
+  Resposta: ____________________
+
+### Encontre um Morita
+
+- [ ] Definir quem recebe os pedidos ("Encontre um Morita (enviar lista de clínicas)") e o prazo de envio da lista. A confirmação na tela diz apenas "em breve". A lista de clínicas não está no site e não deve ser publicada. — `app/encontre-um-morita/page.tsx`, `components/forms/MoritaForm.tsx`.
+  Resposta: ____________________
+- [ ] Revisar as sugestões de especialidade do campo opcional (o campo aceita texto livre). — `components/forms/MoritaForm.tsx` (`SPECIALTIES`).
+  Resposta: ____________________
+
+### Integração com RD Station (CRM)
+
+- [ ] Os formulários (orçamento, contato, suporte, produto, Encontre um Morita, pedido de acesso) já entregam o lead por um webhook genérico. Para usar a RD Station, informar a URL de integração e o token em `LEAD_WEBHOOK_URL` e `LEAD_WEBHOOK_TOKEN` (ver `.env.example` e `lib/leads.ts`). Confirmar se a RD Station recebe o JSON direto ou se é preciso um conector (n8n, Zapier ou a API de conversões da RD).
+  Resposta: ____________________
+
+### Área do Cliente (Legacy SD e Hub ConnectTech)
+
+A página `/area-do-cliente` apresenta o portal, mantém o acesso à plataforma atual do Legacy SD e recebe pedidos de acesso (CNPJ e aprovação manual). Ela não tem login, não esconde conteúdo e não hospeda arquivos restritos. O portal é um produto separado, como diz o próprio Dimensionamento técnico. As decisões abaixo vêm antes de qualquer orçamento.
+
+- [ ] Plataforma do portal: aplicação própria integrada a este site ou WordPress com plugins (proposta b.sol). Define custo recorrente, prazo e quem mantém. — Dimensionamento técnico §8.
+  Resposta: ____________________
+- [ ] Autenticação: login e senha próprios, com 2FA para administradores e técnicos e bloqueio por tentativas. Escolher o provedor ou serviço. — Especificação Funcional §13.
+  Resposta: ____________________
+- [ ] Banco de dados de empresas, usuários e equipamentos (matriz e filiais, vários usuários e equipamentos por CNPJ). — Especificação Funcional §10.
+  Resposta: ____________________
+- [ ] Base de números de série vendidos, vinculados ao CNPJ: ela existe? Em que sistema, em que formato e quem a atualiza? Até lá, o formulário aceita o número de série como informação opcional. — Dimensionamento §6.2; `components/forms/AccessForm.tsx`.
+  Resposta: ____________________
+- [ ] Hospedagem de vídeo com URL assinada e restrição de domínio. Bunny.net foi orçado pela b.sol. Decidir também se a marca d'água entra no vídeo (DRM, custo mensal) ou só sobreposta na tela. — Dimensionamento §5 e §6.1.
+  Resposta: ____________________
+- [ ] Requisito "bloquear impressão e compartilhamento": aceitar a redação "rastrear e dissuadir" (visualizador sem download, arquivos sem endereço público, registro de acessos) ou manter a exigência de DRM. — Dimensionamento §6.1.
+  Resposta: ____________________
+- [ ] CMS para a equipe publicar vídeos, PDFs, categorias e versões sem suporte técnico (requisito obrigatório do briefing §2.2). Escolher a ferramenta. Hoje o conteúdo do site vive em `content/*.json`, e `lib/content.ts` é o único ponto de troca.
+  Resposta: ____________________
+- [ ] Volume do acervo atual (quantidade de vídeos e documentos, em GB), responsável pela catalogação, número previsto de empresas e usuários, e responsável pela operação do portal depois da entrega. — Dimensionamento §7.
+  Resposta: ____________________
+- [ ] Migração do EADBox: confirmar a data de desligamento e se `site.legacy.url` (hoje sd-hit.com/legacysd) é o endereço certo para o botão "Plataforma atual". O briefing cita legacysd.eadbox.com. — `content/site.json` (`legacy.url`).
+  Resposta: ____________________
+- [ ] Envio automático de login e senha no momento da compra (briefing §5.9): definir qual sistema dispara o envio (ERP ou CRM) e quem aprova. — `app/area-do-cliente/page.tsx`.
+  Resposta: ____________________
+
+### Assistente do site (chatbot)
+
+- [ ] O assistente tem um fluxo fixo (chamado, orçamento, dúvida → nome → equipamento → WhatsApp com o contexto). Não usa IA e não grava dados. Confirmar os números de destino: o chamado vai para o WhatsApp comercial (31) 2112-1938 e o orçamento para o WhatsApp de orçamentos. Existe um WhatsApp específico da assistência técnica? — `components/site/Assistant.tsx`.
+  Resposta: ____________________
+- [ ] Atendimento fora do horário: hoje o assistente informa o horário e a pessoa segue para o WhatsApp. Confirmar se há resposta automática no WhatsApp Business fora do expediente. — `components/site/Assistant.tsx`.
+  Resposta: ____________________
+
+### Contato
+
+- [ ] O mapa incorporado do Google carrega cookies de terceiros. Confirmar com o jurídico se exige consentimento prévio; se exigir, trocar por imagem estática com link. — `components/ui/MapEmbed.tsx`, `app/contato/page.tsx`.
+  Resposta: ____________________

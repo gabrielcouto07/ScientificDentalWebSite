@@ -102,7 +102,7 @@ export function LeadForm({
         <ConsentField checked={consent} onChange={(event) => setConsent(event.target.checked)} id={`${kind}-consent`} error={errors.consent} />
       </div>
       {state.status === "error" && (
-        <p role="alert" className="mt-4 rounded-md bg-marcador-tint px-3.5 py-2.5 text-sm text-marcador-hover">
+        <p role="alert" className="mt-4 rounded-md bg-erro-tint px-3.5 py-2.5 text-sm text-erro">
           {state.message}
         </p>
       )}

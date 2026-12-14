@@ -5,6 +5,9 @@ import { z } from "zod";
 import siteJson from "@/content/site.json";
 import categoriesJson from "@/content/categories.json";
 import articlesJson from "@/content/articles.json";
+import eventsJson from "@/content/events.json";
+import downloadsJson from "@/content/downloads.json";
+import faqJson from "@/content/faq.json";
 
 /**
  * Camada de conteúdo.
@@ -105,6 +108,8 @@ export const categorySchema = z.object({
   specLine: z.string(),
   order: z.number(),
   flagship: z.array(z.string()).default([]),
+  /** Agrupamento do briefing (§5.4): Imagem (J. Morita) x Consumíveis (Carestream). Ver components/product/category-groups.ts */
+  group: z.enum(["imagem", "consumiveis"]).optional(),
 });
 
 export const articleSchema = z.object({
@@ -154,7 +159,61 @@ export const siteSchema = z.object({
   team: z.object({ technicians: z.number(), radiologists: z.number() }),
   legacy: z.object({ name: z.string(), url: z.string(), action: z.string(), entry: z.string() }),
   supportCopy: z.object({ response: z.string(), parts: z.string(), requestLead: z.string() }),
+  /** Selo comemorativo (briefing §5.1): home, rodapé. */
+  anniversary: z.object({ years: z.number(), label: z.string(), since: z.number(), caption: z.string() }),
+  mission: z.object({ mission: z.string(), vision: z.string(), values: z.array(z.string()) }),
+  awards: z.array(
+    z.object({
+      title: z.string(),
+      issuer: z.string(),
+      year: z.number().nullable(),
+      highlight: z.boolean().default(false),
+      description: z.string(),
+      image: z.string().nullable().default(null),
+    }),
+  ),
+  /** Linha do tempo. `verificar: true` = marco ainda não confirmado pelo cliente (exibido com aviso discreto). */
+  timeline: z.array(z.object({ year: z.number().nullable(), title: z.string(), text: z.string(), verificar: z.boolean().default(false) })),
+  services: z.array(z.object({ key: z.string(), title: z.string(), text: z.string() })),
+  /** Comunidades de WhatsApp. url null = link ainda não enviado; o botão abre conversa no WhatsApp comercial. */
+  communities: z.array(z.object({ slug: z.string(), name: z.string(), audience: z.string(), text: z.string(), url: z.string().nullable() })),
+  oneVolumeViewer: z.object({ name: z.string(), downloadUrl: z.string().nullable(), summary: z.string(), hubName: z.string() }),
+  portal: z.object({ name: z.string(), programs: z.array(z.string()), status: z.enum(["em-implantacao", "ativo"]) }),
   verificar: z.array(z.string()).default([]),
+});
+
+/** Eventos (congressos, aulas abertas, Morita Day). Datas em ISO (AAAA-MM-DD). */
+export const eventSchema = z.object({
+  slug: z.string(),
+  title: z.string(),
+  type: z.enum(["congresso", "aula", "morita-day", "feira", "webinar", "outro"]),
+  startDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+  endDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(),
+  city: z.string(),
+  venue: z.string().optional(),
+  description: z.string().optional(),
+  url: z.string().url().optional(),
+  urlLabel: z.string().default("Inscrição e informações"),
+});
+
+/** Materiais avulsos (não ligados a um produto). Os downloads dos produtos entram automaticamente. */
+export const downloadItemSchema = z.object({
+  title: z.string(),
+  href: z.string(),
+  type: z.enum(["case", "manual", "folder", "treinamento", "software", "institucional"]),
+  brand: z.string().nullable().default(null),
+  /** slug do produto relacionado, quando houver */
+  product: z.string().optional(),
+  size: z.string().optional(),
+  format: z.string().default("PDF"),
+});
+
+export const faqGroupSchema = z.object({
+  key: z.string(),
+  title: z.string(),
+  /** slug do produto, quando o grupo for de um equipamento */
+  product: z.string().optional(),
+  items: z.array(z.object({ q: z.string(), a: z.string(), verificar: z.boolean().default(false) })).default([]),
 });
 
 export type Product = z.infer<typeof productSchema>;
@@ -164,6 +223,9 @@ export type SiteConfig = z.infer<typeof siteSchema>;
 export type Fov = z.infer<typeof fovSchema>;
 export type SpecGroup = z.infer<typeof specGroupSchema>;
 export type ContentImage = z.infer<typeof imageSchema>;
+export type SiteEvent = z.infer<typeof eventSchema>;
+export type DownloadItem = z.infer<typeof downloadItemSchema>;
+export type FaqGroup = z.infer<typeof faqGroupSchema>;
 
 const CONTENT_DIR = path.join(process.cwd(), "content");
 
@@ -275,4 +337,54 @@ export function resolveProductRoute(
   const product = getProduct(slug);
   if (product) return { kind: "product", product };
   return null;
+}
+
+/* ---------- Eventos ---------- */
+
+export function getEvents(): SiteEvent[] {
+  return z.array(eventSchema).parse(eventsJson).sort((a, b) => (a.startDate < b.startDate ? -1 : 1));
+}
+
+/** Eventos que ainda não terminaram, na data de hoje (fuso de Brasília). */
+export function getUpcomingEvents(limit?: number, today = new Date()): SiteEvent[] {
+  const iso = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo" }).format(today);
+  const upcoming = getEvents().filter((e) => (e.endDate ?? e.startDate) >= iso);
+  return typeof limit === "number" ? upcoming.slice(0, limit) : upcoming;
+}
+
+/* ---------- Downloads ---------- */
+
+export type DownloadEntry = DownloadItem & { productName?: string };
+
+/**
+ * Área centralizada de downloads: materiais avulsos (content/downloads.json)
+ * + downloads declarados em cada produto, sem duplicar o mesmo arquivo.
+ */
+export function getAllDownloads(): DownloadEntry[] {
+  const extras = z.array(downloadItemSchema).parse(downloadsJson);
+  const seen = new Set(extras.map((d) => d.href));
+  const fromProducts: DownloadEntry[] = [];
+  for (const p of loadProducts()) {
+    for (const d of p.downloads) {
+      if (seen.has(d.href)) continue;
+      seen.add(d.href);
+      const lower = d.label.toLowerCase();
+      const type: DownloadItem["type"] = lower.includes("manual")
+        ? "manual"
+        : lower.includes("caso") || lower.includes("case")
+          ? "case"
+          : lower.includes("treinamento")
+            ? "treinamento"
+            : "folder";
+      fromProducts.push({ title: d.label, href: d.href, type, brand: p.brand, product: p.slug, productName: p.name, size: d.size, format: d.type });
+    }
+  }
+  const named = extras.map((d) => ({ ...d, productName: d.product ? getProduct(d.product)?.name : undefined }));
+  return [...named, ...fromProducts];
+}
+
+/* ---------- FAQ ---------- */
+
+export function getFaq(): FaqGroup[] {
+  return z.array(faqGroupSchema).parse(faqJson);
 }

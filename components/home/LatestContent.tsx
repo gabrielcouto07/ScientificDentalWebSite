@@ -8,10 +8,10 @@ import { cn } from "@/lib/utils";
 export function LatestContent({ articles }: { articles: Article[] }) {
   return (
     <Section
-      id="conteudo"
+      id="artigos"
       tone="osso"
       eyebrow="Conteúdo"
-      title="Casos clínicos e artigos"
+      title="Artigos e novidades"
       lead="Para quem produz diagnóstico por imagem: o que ajuda a decidir e a laudar melhor."
       aside={
         <Link href="/conteudo" className="inline-flex items-center gap-1.5 text-sm font-medium text-marca hover:underline">

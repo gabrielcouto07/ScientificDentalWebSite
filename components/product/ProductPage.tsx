@@ -3,12 +3,13 @@ import { LeadForm } from "@/components/forms/LeadForm";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { Button, ButtonArrow } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
-import { CheckIcon, DownloadIcon, PhoneIcon, WhatsAppIcon } from "@/components/ui/Icons";
+import { CheckIcon, ColumnsIcon, DownloadIcon, PhoneIcon, WhatsAppIcon } from "@/components/ui/Icons";
 import { Eyebrow, Section } from "@/components/ui/Section";
 import { Viewer } from "@/components/ui/Viewer";
 import { BRANDS, brandKeyOf } from "@/lib/brands";
 import type { Category, Product, SiteConfig } from "@/lib/content";
 import { cn, slugify } from "@/lib/utils";
+import { isComparable } from "./compare-config";
 import { FovDiagram } from "./FovDiagram";
 import { ProductCard } from "./ProductCard";
 import { ProductGallery } from "./ProductGallery";
@@ -89,6 +90,12 @@ export function ProductPage({ product, category, related, site, whatsappHref }: 
                     {product.downloads[0].type}
                     {product.downloads[0].size ? `, ${product.downloads[0].size}` : ""}
                   </span>
+                </Button>
+              )}
+              {isComparable(product.slug) && (
+                <Button href={`/produtos/comparar?m=${product.slug}`} variant="quiet" size="lg">
+                  <ColumnsIcon size={18} className="text-teal-escuro" />
+                  Comparar tomógrafos
                 </Button>
               )}
             </div>

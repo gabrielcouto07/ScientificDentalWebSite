@@ -1,12 +1,13 @@
 import type { Metadata, Viewport } from "next";
 import { IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
 import "./globals.css";
+import { Assistant } from "@/components/site/Assistant";
 import { CookieConsent } from "@/components/site/CookieConsent";
 import { Footer } from "@/components/site/Footer";
 import { Header, type HeaderCategory } from "@/components/site/Header";
 import { JsonLd } from "@/components/site/JsonLd";
 import { WhatsAppButton } from "@/components/site/WhatsAppButton";
-import { getCategories, getProduct, getProducts, getSite } from "@/lib/content";
+import { getCategories, getFaq, getProduct, getProducts, getSite } from "@/lib/content";
 import { organizationJsonLd, SITE_URL } from "@/lib/seo";
 import { whatsappLink, whatsappMessages } from "@/lib/whatsapp";
 
@@ -45,8 +46,8 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  // Cor da marca (logo oficial): pinta a barra do navegador no celular
-  themeColor: "#262443",
+  // Azul Naval do brandbook: pinta a barra do navegador no celular
+  themeColor: "#14152E",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -76,9 +77,32 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {children}
         <Footer site={site} categories={categories} />
         <WhatsAppButton href={whatsappLink(whatsappMessages.default)} products={Object.fromEntries(getProducts().map((p) => [`/produtos/${p.slug}`, p.name]))} />
+        <AssistantMount />
         <CookieConsent gtmId={process.env.NEXT_PUBLIC_GTM_ID} />
         <JsonLd data={organizationJsonLd(site)} />
       </body>
     </html>
+  );
+}
+
+/**
+ * Assistente (chatbot de fluxo fixo). Recebe do servidor só o necessário:
+ * equipamentos de fabricante (Morita/Carestream), FAQ e o horário de atendimento.
+ */
+function AssistantMount() {
+  const faq = getFaq();
+  const [general, ...groups] = faq;
+  const productFaq = Object.fromEntries(
+    groups.filter((g) => g.product && g.items.length).map((g) => [g.product as string, g.items.map(({ q, a }) => ({ q, a }))]),
+  );
+  return (
+    <Assistant
+      products={getProducts()
+        .filter((p) => p.brand)
+        .map((p) => ({ slug: p.slug, name: p.name }))}
+      generalFaq={(general?.items ?? []).map(({ q, a }) => ({ q, a }))}
+      productFaq={productFaq}
+      hoursLabel={site.hours.map((h) => `${h.days.toLowerCase()}, ${h.time}`).join("; ")}
+    />
   );
 }

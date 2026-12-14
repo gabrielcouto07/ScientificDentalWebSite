@@ -4,6 +4,7 @@ import { CatalogExplorer, type CatalogCategory } from "@/components/product/Cata
 import { toCardData } from "@/components/product/ProductCard";
 import { Button, ButtonArrow } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
+import { ColumnsIcon } from "@/components/ui/Icons";
 import { PageHero } from "@/components/ui/PageHero";
 import { getCategories, getProducts } from "@/lib/content";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
@@ -22,11 +23,12 @@ export const metadata: Metadata = pageMetadata({
  * cliente; specs, FOVs e seções ficam no servidor.
  */
 export default function ProdutosPage() {
-  const categories: CatalogCategory[] = getCategories().map(({ slug, name, shortName, description }) => ({
+  const categories: CatalogCategory[] = getCategories().map(({ slug, name, shortName, description, group }) => ({
     slug,
     name,
     shortName,
     description,
+    group,
   }));
   const products = getProducts().map(toCardData);
 
@@ -37,7 +39,13 @@ export default function ProdutosPage() {
         compact
         eyebrow="Catálogo"
         title="Produtos"
-        lead="Equipamentos J. Morita e Carestream e os insumos que um centro de radiologia usa todo dia. Todo item é vendido e atendido pela Scientific Dental."
+        lead="Dois grupos: imagem e equipamentos J. Morita, e consumíveis Carestream e da linha Scientific. Todo item é vendido e atendido pela Scientific Dental."
+        actions={
+          <Button href="/produtos/comparar" variant="secondary">
+            <ColumnsIcon size={18} className="text-teal-escuro" />
+            Comparar tomógrafos
+          </Button>
+        }
       />
       <CatalogExplorer products={products} categories={categories} />
       <Container className="py-14 sm:py-16">

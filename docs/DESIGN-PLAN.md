@@ -1,5 +1,10 @@
 # Plano de design — site Scientific Dental (fase 1, etapa 1)
 
+> **Regra vigente de cor (11/12/2026), acima de qualquer seção abaixo:** só as cores do Brandbook V1 —
+> branco, Azul Naval `#14152E`, Teal `#2C9296` (o verde da marca) e os cinzas (`#494748`, `#D3D3D3`,
+> `#BFC1B7` e tints deles). **Nenhum vermelho, em hipótese alguma**, nem para erro. As menções a vermelho
+> e "Marcador `#D6302B`" nas seções 1 a 9 são histórico. Ver seção 10.
+
 Status: **confirmado em 17/09/2026** com as decisões: hospedagem Vercel (301 portáveis para IIS),
 acento Marcador `#D6302B` sem manual de marca, WhatsApp `(31) 2112-1938`, catálogo atual (23 produtos).
 Data do plano: 17/09/2026.
@@ -441,3 +446,45 @@ Implementação: `lib/brands.ts` (registro), `components/product/ProductCard.tsx
 `components/product/CatalogExplorer.tsx` (filtro por fabricante e categoria, URL como fonte de
 verdade), `components/ui/Section.tsx` (`Eyebrow accent`). Movimento com `<ViewTransition>` do React
 (morph cartão → hero, crossfade do catálogo), sem biblioteca.
+
+## 10. Revisão de marca de 11/12/2026 — Brandbook V1 (Kind Branding, dez/2025)
+
+O cliente enviou o Brandbook V1 e o Briefing v2 (maio/2026). Esta revisão substitui as decisões de cor
+das seções 1, 9 e "Cores dos fabricantes". **A tipografia não muda**: IBM Plex Sans + Plex Mono seguem
+(decisão do cliente em 11/12/2026, apesar de o brandbook indicar Fractul/Avenir).
+
+### Paleta do brandbook
+
+| Cor | Hex | Papel no site | Token(s) |
+|---|---|---|---|
+| Azul Naval | `#14152E` | Cor principal: títulos, superfícies institucionais, texto do botão primário | `marca`, `naval`, `marcador-ink` |
+| Cinza Escuro | `#494748` | Apoio: texto secundário (9,2:1), identificador Carestream | `tecido`, `cinza`, `marca-carestream` |
+| Teal | `#2C9296` | Acento: botão primário, linhas de medição, ícones, identificador Morita | `marcador`, `teal`, `marca-morita` |
+| Cinza Claro | `#D3D3D3` | Filetes e bordas | `escala`, `cinza-claro` |
+| Sálvia | `#BFC1B7` | Tint de fundo (`osso` = `#F4F4F2`) e linhas do grafismo no escuro | `salvia` |
+
+Os nomes dos tokens antigos foram mantidos (só os valores mudaram), para não reescrever centenas de classes.
+
+### Regras de contraste (medidas)
+
+- Teal com texto branco: **3,71:1** (reprova AA em texto pequeno). Por isso o botão primário é
+  **Teal com texto Naval: 4,81:1**, combinação que o próprio brandbook usa (logo Teal sobre Naval).
+  Hover clareia o Teal (`#3AA7AB`, 6,2:1 com Naval), em vez de escurecer.
+- Teal como texto pequeno sobre branco: usar `teal-escuro` `#1F7074` (5,79:1).
+- **Nenhum vermelho, em hipótese alguma** (decisão do cliente em 11/12/2026). O vermelho `#D6302B` saiu
+  da interface e o erro de formulário também deixou de ser vermelho: agora é Azul Naval com ícone de
+  alerta, borda de 2 px e texto em peso 500 (token `erro` = `#14152E`). O estado se reconhece pela
+  forma e pelo texto, não pela cor.
+- Verde do WhatsApp mantido apenas no botão flutuante (reconhecimento do canal).
+- Fabricantes dentro da paleta ("não insira cores externas"): Morita = Teal, Carestream = Cinza Escuro.
+
+### Grafismo
+
+O feixe de linhas finas que se torce (presente em quase todas as páginas do brandbook) virou
+`components/ui/WaveLines.tsx`: SVG gerado por interpolação entre duas curvas de Bézier, decorativo,
+aplicado no hero da home, no cabeçalho das páginas internas e no rodapé.
+
+### Logo
+
+Arquivos oficiais mantidos sem recolorir. Brandbook: mínimo 70 px de largura em tela, área de proteção
+"X" ao redor, sem sombra, contorno, distorção ou reorganização.

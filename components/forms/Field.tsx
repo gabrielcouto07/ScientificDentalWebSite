@@ -6,7 +6,7 @@ const control =
   "w-full rounded-md border border-tecido bg-radiopaco px-3.5 text-base text-radiolucido shadow-[inset_0_1px_2px_rgb(38_36_67/0.04)] " +
   "placeholder:text-tecido transition-[border-color,box-shadow] duration-150 " +
   "hover:border-tecido focus:border-marca focus:shadow-focus focus-visible:outline-2 focus-visible:outline-marca " +
-  "aria-[invalid=true]:border-marcador aria-[invalid=true]:focus:shadow-[0_0_0_4px_rgb(214_48_43/0.16)]";
+  "aria-[invalid=true]:border-2 aria-[invalid=true]:border-erro aria-[invalid=true]:focus:shadow-[0_0_0_4px_rgb(20_21_46/0.16)]";
 
 type Wrap = {
   id: string;
@@ -17,7 +17,7 @@ type Wrap = {
   children: ReactNode;
 };
 
-/** Rótulo sempre visível acima do campo; erro em Marcador, ligado por aria-describedby. */
+/** Rótulo sempre visível acima do campo; erro na cor funcional "erro", ligado por aria-describedby. */
 export function FieldWrap({ id, label, hint, error, optional, children }: Wrap) {
   return (
     <div>
@@ -32,7 +32,7 @@ export function FieldWrap({ id, label, hint, error, optional, children }: Wrap) 
       )}
       <div className="mt-1.5">{children}</div>
       {error && (
-        <p id={`${id}-error`} role="alert" className="mt-1.5 text-sm text-marcador">
+        <p id={`${id}-error`} role="alert" className="mt-1.5 text-sm text-erro">
           {error}
         </p>
       )}
@@ -140,7 +140,7 @@ export function ConsentField({
         </label>
       </div>
       {error && (
-        <p id={`${id}-error`} role="alert" className="mt-1.5 text-sm text-marcador">
+        <p id={`${id}-error`} role="alert" className="mt-1.5 text-sm text-erro">
           {error}
         </p>
       )}

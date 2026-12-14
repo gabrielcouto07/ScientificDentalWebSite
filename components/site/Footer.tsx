@@ -6,6 +6,10 @@ import { quoteWhatsappLink, whatsappLink, whatsappMessages } from "@/lib/whatsap
 import { CurrentYear } from "@/components/ui/CurrentTime";
 import { CookieSettingsButton } from "./CookieConsent";
 import { Logo } from "./Logo";
+import { WaveLines } from "@/components/ui/WaveLines";
+import { AnniversarySeal } from "./AnniversarySeal";
+
+const SOCIAL_LABEL: Record<string, string> = { instagram: "Instagram", youtube: "YouTube", linkedin: "LinkedIn" };
 
 type Props = { site: SiteConfig; categories: Category[] };
 
@@ -14,22 +18,43 @@ type Props = { site: SiteConfig; categories: Category[] };
  * (texto, endereço e horário) ocupa uma faixa no topo e, abaixo, quatro colunas
  * iguais: Produtos, A empresa, Comercial e Suporte. Comercial e Suporte ficam
  * separados, cada um com o próprio botão. No celular, tudo empilha.
+ * Briefing §5.1 e §8.3: selo 20 anos, redes sociais (Instagram, YouTube,
+ * LinkedIn) e links rápidos para todas as seções.
  */
 export function Footer({ site, categories }: Props) {
   const whatsappHref = whatsappLink(whatsappMessages.default);
   return (
-    <footer className="surface-marca on-dark" aria-labelledby="footer-title">
-      <Container className="pt-16 pb-8 sm:pt-20">
+    <footer className="surface-marca on-dark relative overflow-hidden" aria-labelledby="footer-title">
+      <WaveLines tone="dark" className="absolute -right-48 -top-10 h-[46rem] w-[80rem] max-w-none opacity-40" />
+      <Container className="relative pt-16 pb-8 sm:pt-20">
         <h2 id="footer-title" className="sr-only">
           Rodapé
         </h2>
         <div className="grid gap-10 border-b border-radiopaco/15 pb-12 lg:grid-cols-3 lg:gap-8">
           <div>
-            <Logo inverse height={34} />
+            <div className="flex items-center gap-5">
+              <Logo inverse height={34} />
+              <AnniversarySeal anniversary={site.anniversary} tone="dark" size={64} />
+            </div>
             <p className="mt-6 max-w-sm text-sm leading-relaxed text-escala">
               Venda e assistência técnica oficial J. Morita e Carestream no Brasil. No segmento odontológico desde{" "}
               {site.dentalSinceYear}, com sede técnica em Belo Horizonte e equipe em todo o país.
             </p>
+            <ul className="mt-6 flex flex-wrap gap-2" aria-label="Redes sociais">
+              {Object.entries(site.social).map(([key, url]) => (
+                <li key={key}>
+                  <a
+                    href={url}
+                    className="inline-flex h-9 items-center gap-1.5 rounded-full border border-radiopaco/25 px-3.5 text-xs font-medium text-radiopaco transition-colors hover:border-radiopaco hover:bg-radiopaco/10"
+                    rel="noopener"
+                    target="_blank"
+                  >
+                    {SOCIAL_LABEL[key] ?? key}
+                    <ArrowUpRightIcon size={13} />
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
           <address className="flex items-start gap-3 text-sm not-italic text-escala lg:pt-1">
               <MapPinIcon size={18} className="mt-0.5 shrink-0 text-radiopaco/70" />
@@ -68,6 +93,12 @@ export function Footer({ site, categories }: Props) {
                   <FooterLink href={`/produtos/${c.slug}`}>{c.name}</FooterLink>
                 </li>
               ))}
+              <li className="pt-2">
+                <FooterLink href="/produtos/comparar">Comparar tomógrafos</FooterLink>
+              </li>
+              <li>
+                <FooterLink href="/downloads">Downloads</FooterLink>
+              </li>
             </ul>
           </nav>
 
@@ -75,7 +106,16 @@ export function Footer({ site, categories }: Props) {
             <h3 className="text-sm font-semibold text-radiopaco">A empresa</h3>
             <ul className="mt-5 space-y-2.5 text-sm">
               <li>
-                <FooterLink href="/a-scientific">A Scientific</FooterLink>
+                <FooterLink href="/a-scientific">Sobre nós</FooterLink>
+              </li>
+              <li>
+                <FooterLink href="/eventos">Eventos</FooterLink>
+              </li>
+              <li>
+                <FooterLink href="/encontre-um-morita">Encontre um Morita</FooterLink>
+              </li>
+              <li>
+                <FooterLink href="/area-do-cliente">Área do Cliente</FooterLink>
               </li>
               <li>
                 <FooterLink href="/suporte">Suporte técnico</FooterLink>
@@ -94,17 +134,6 @@ export function Footer({ site, categories }: Props) {
               </li>
               <li>
                 <FooterLink href="/privacidade">Política de privacidade</FooterLink>
-              </li>
-              <li>
-                <a
-                  href={site.social.instagram}
-                  className="inline-flex items-center gap-1 text-escala transition-colors hover:text-radiopaco"
-                  rel="noopener"
-                  target="_blank"
-                >
-                  Instagram
-                  <ArrowUpRightIcon size={14} />
-                </a>
               </li>
             </ul>
           </nav>
@@ -160,6 +189,14 @@ export function Footer({ site, categories }: Props) {
                   {site.emails.support}
                 </a>
               </ContactRow>
+            </ul>
+            <ul className="mt-5 space-y-2.5 text-sm">
+              <li>
+                <FooterLink href="/suporte/onevolumeviewer">OneVolumeViewer</FooterLink>
+              </li>
+              <li>
+                <FooterLink href="/suporte/comunidades">Comunidades</FooterLink>
+              </li>
             </ul>
             <Link
               href="/suporte"

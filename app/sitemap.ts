@@ -15,6 +15,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ["/contato", 0.6, "monthly"],
     ["/trabalhe-conosco", 0.4, "monthly"],
     ["/privacidade", 0.2, "yearly"],
+    ["/eventos", 0.6, "weekly"],
+    ["/downloads", 0.6, "weekly"],
+    ["/encontre-um-morita", 0.7, "monthly"],
+    ["/area-do-cliente", 0.5, "monthly"],
+    ["/produtos/comparar", 0.7, "monthly"],
+    ["/suporte/onevolumeviewer", 0.5, "monthly"],
+    ["/suporte/comercial", 0.5, "monthly"],
+    ["/suporte/comunidades", 0.5, "monthly"],
   ];
   return [
     ...staticPages.map(([path, priority, changeFrequency]) => ({

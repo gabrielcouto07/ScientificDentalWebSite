@@ -1,58 +1,79 @@
 @import "tailwindcss";
 
 /*
-  Design tokens — ver docs/DESIGN-PLAN.md (seção "Revisão visual 18/09").
+  Design tokens — ver docs/DESIGN-PLAN.md (seção "Revisão de marca 11/12/2026").
 
-  Lógica radiográfica mantida: radiopaco é claro (texto vive aqui),
-  radiolúcido é escuro (a radiografia vive aqui, como filme no negatoscópio).
+  Paleta do Brandbook V1 (Kind Branding, dez/2025). Os nomes dos tokens foram
+  mantidos (radiopaco, marca, marcador...) para não mexer em centenas de classes;
+  só os valores mudaram.
 
-  Novidade: a cor da marca. A logo oficial da Scientific Dental é um
-  azul-marinho (#262443, amostrado do PNG "Azul"). Ele passa a ser a cor dos
-  títulos, das superfícies escuras institucionais (rodapé, faixa de suporte,
-  CTA final) e dos botões secundários. O vermelho Marcador continua sendo a
-  única cor de ação primária e de linha de medição.
+  Brandbook:  Azul Naval #14152E (principal) · Cinza Escuro #494748 (apoio)
+              Teal #2C9296 (acento) · Cinza Claro #D3D3D3 · Sálvia #BFC1B7
+
+  Regras de contraste (WCAG AA):
+  - Teal com texto branco dá 3,71:1 (reprova em texto pequeno). Por isso o botão
+    primário é Teal com texto Azul Naval (4,81:1), combinação que o próprio
+    brandbook usa (logo Teal sobre Naval).
+  - Teal como TEXTO sobre branco usa o tom escuro "teal-escuro" (5,79:1).
+  - NENHUM vermelho, em hipótese alguma (decisão do cliente, 11/12/2026). Só as
+    cores do brandbook: branco, Azul Naval, Teal (o "verde" da marca) e os cinzas.
+    Erro de formulário = Naval + ícone de alerta (ver regra [role="alert"] abaixo).
 */
 @theme {
   /* Paleta: apaga a paleta padrão do Tailwind para forçar o uso dos tokens */
   --color-*: initial;
   --color-radiopaco: #ffffff;
-  --color-osso: #f3f4f9;
-  --color-escala: #d5d8e3;
-  --color-tecido: #5c6070;
+  --color-osso: #f4f4f2; /* tint da Sálvia: seções alternadas */
+  --color-escala: #d3d3d3; /* Cinza Claro do brandbook: filetes e bordas */
+  --color-tecido: #494748; /* Cinza Escuro do brandbook: texto secundário (9,2:1) */
   --color-radiolucido: #121417;
 
+  /* Cores nominais do brandbook (uso direto) */
+  --color-naval: #14152e;
+  --color-cinza: #494748;
+  --color-cinza-claro: #d3d3d3;
+  --color-salvia: #bfc1b7;
+  --color-teal: #2c9296; /* acento: preenchimentos, ícones, traços, texto grande */
+  --color-teal-escuro: #1f7074; /* teal para texto pequeno sobre claro (5,8:1) */
+  --color-teal-claro: #e4f2f2; /* fundo de chips e destaques */
+
   /*
-    Marca (da logo oficial): uma rampa de um só matiz (244°), do escuro ao tint.
-    Os dois passos médios são o azul da própria J. Morita (#6d77b8, matiz 232°):
-    a marca já é esse azul a 20 % de luminosidade, o que dá continuidade visual
-    com a fabricante sem copiar a cor dela. Ver docs/DESIGN-PLAN.md.
+    Marca: rampa do Azul Naval. "marca-claro" é o azul da própria logo (#262443),
+    usado em hover de superfícies Naval.
   */
-  --color-marca-profundo: #17162b; /* L 12 %: fim dos gradientes escuros */
-  --color-marca: #262443; /* L 20 %: títulos e superfícies institucionais */
-  --color-marca-claro: #3a386a; /* L 30 %: hover de superfícies em Marca */
-  --color-marca-medio: #4c579c; /* L 45 %: bordas, traços de diagrama, texto em corpo (6,7:1) */
-  --color-marca-suave: #6d77b8; /* L 57 %: preenchimentos, séries de gráfico, texto grande (4,2:1) */
-  --color-marca-tint: #eeedf7; /* L 95 %: fundo de chips, ícones, linhas de destaque */
+  --color-marca-profundo: #0b0c1c; /* fim dos gradientes escuros */
+  --color-marca: #14152e; /* Azul Naval: títulos e superfícies institucionais */
+  --color-marca-claro: #262443; /* hover de superfícies em Marca (azul da logo) */
+  --color-marca-medio: #3b3d68; /* bordas, traços de diagrama, texto em corpo (10,2:1) */
+  --color-marca-suave: #7a7c9e; /* preenchimentos, séries de gráfico, texto grande (4,0:1) */
+  --color-marca-tint: #ececf2; /* fundo de chips, ícones, linhas de destaque */
 
   /*
     Fabricantes representados: identificador de dado, nunca cromo de interface.
-    Só aparecem onde a marca É a informação (filete no cartão, chip de filtro,
-    traço do eyebrow na página do produto). Nunca em botão, link ou fundo de
-    seção; nunca texto branco sobre o laranja (2,6:1, reprova AA).
+    Dentro da paleta da marca (brandbook: "não insira cores externas"):
+    Morita = Teal, Carestream = Cinza Escuro.
   */
-  --color-marca-morita: #6d77b8;
-  --color-marca-carestream: #f58025;
-  --color-marca-carestream-ink: #1a1a1a;
+  --color-marca-morita: #2c9296;
+  --color-marca-carestream: #494748;
+  --color-marca-carestream-ink: #ffffff;
 
-  /* Marcador: ação primária e linhas de medição */
-  --color-marcador: #d6302b;
-  --color-marcador-hover: #b9271f;
-  --color-marcador-tint: #fdeceb;
+  /* Marcador = ação primária e linhas de medição. Agora Teal, com texto Naval. */
+  --color-marcador: #2c9296;
+  --color-marcador-hover: #3aa7ab; /* mais claro no hover: Naval sobre ele dá 6,2:1 */
+  --color-marcador-ink: #14152e;
+  --color-marcador-tint: #e4f2f2;
 
-  /* Cores funcionais (uma ocorrência cada) */
+  /* Cores funcionais */
+  /*
+    Erro de formulário SEM vermelho (regra do cliente, 11/12/2026: nenhum vermelho
+    em hipótese alguma). Azul Naval + ícone de alerta + peso de fonte: o estado é
+    reconhecível pela forma e pelo texto, não pela cor.
+  */
+  --color-erro: #14152e; /* 17,9:1 */
+  --color-erro-tint: #ececf2;
   --color-whatsapp: #25d366;
   --color-whatsapp-ink: #0b3d2e;
-  --color-sucesso: #1e8e5a;
+  --color-sucesso: #1f7074; /* teal-escuro: confirmação, status "disponível" */
 
   /* Tipografia: IBM Plex Sans (texto e UI) + IBM Plex Mono (só grandezas reais) */
   --font-sans: var(--font-plex-sans), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -92,10 +113,10 @@
 
   /* Sombras: tingidas de Marca, nunca cinza puro (parecem luz, não sujeira) */
   --shadow-*: initial;
-  --shadow-soft: 0 1px 2px rgb(38 36 67 / 0.06), 0 8px 24px -12px rgb(38 36 67 / 0.16);
-  --shadow-lift: 0 2px 4px rgb(38 36 67 / 0.06), 0 18px 40px -16px rgb(38 36 67 / 0.28);
+  --shadow-soft: 0 1px 2px rgb(20 21 46 / 0.06), 0 8px 24px -12px rgb(20 21 46 / 0.16);
+  --shadow-lift: 0 2px 4px rgb(20 21 46 / 0.06), 0 18px 40px -16px rgb(20 21 46 / 0.28);
   --shadow-panel: 0 24px 60px -24px rgb(18 20 23 / 0.55);
-  --shadow-focus: 0 0 0 4px rgb(38 36 67 / 0.16);
+  --shadow-focus: 0 0 0 4px rgb(20 21 46 / 0.16);
 
   /* Contêiner da página */
   --container-page: 80rem;
@@ -155,10 +176,10 @@
   @keyframes pulse-dot {
     0%,
     100% {
-      box-shadow: 0 0 0 0 rgb(30 142 90 / 0.45);
+      box-shadow: 0 0 0 0 rgb(31 112 116 / 0.45);
     }
     60% {
-      box-shadow: 0 0 0 7px rgb(30 142 90 / 0);
+      box-shadow: 0 0 0 7px rgb(31 112 116 / 0);
     }
   }
 }
@@ -281,7 +302,7 @@
   transition: fill 160ms ease-out, stroke 160ms ease-out;
 }
 .fov-item:hover rect {
-  fill: rgb(214 48 43 / 0.12);
+  fill: rgb(44 146 150 / 0.14);
   stroke: var(--color-marcador);
   stroke-width: 2;
 }
@@ -308,11 +329,11 @@
 @utility surface-hero {
   background-color: var(--color-radiopaco);
   background-image:
-    radial-gradient(60% 80% at 85% 10%, rgb(38 36 67 / 0.07) 0%, transparent 60%),
-    radial-gradient(50% 60% at 10% 100%, rgb(214 48 43 / 0.05) 0%, transparent 60%);
+    radial-gradient(60% 80% at 85% 10%, rgb(20 21 46 / 0.07) 0%, transparent 60%),
+    radial-gradient(50% 60% at 10% 100%, rgb(44 146 150 / 0.07) 0%, transparent 60%);
 }
 @utility grid-dots {
-  background-image: radial-gradient(rgb(38 36 67 / 0.12) 1px, transparent 1px);
+  background-image: radial-gradient(rgb(20 21 46 / 0.12) 1px, transparent 1px);
   background-size: 22px 22px;
   mask-image: radial-gradient(70% 70% at 50% 40%, #000 30%, transparent 100%);
 }
@@ -379,7 +400,7 @@
   &:focus-within {
     transform: translateY(-3px);
     box-shadow: var(--shadow-lift);
-    border-color: rgb(38 36 67 / 0.25);
+    border-color: rgb(20 21 46 / 0.25);
   }
 }
 
@@ -484,4 +505,34 @@
 @media (prefers-reduced-motion: reduce) {
   .card-hover:hover, .card-hover:focus-within, .card-hover:focus-visible,
   .group\/btn:hover, .wa-float:hover { transform: none !important; }
+}
+
+/*
+  Assistente (components/site/Assistant.tsx): o botão fica empilhado acima do
+  WhatsApp flutuante. Nas páginas com barra de CTA inferior no celular, o
+  WhatsApp sobe 5,25rem; o assistente sobe junto.
+*/
+@media (max-width: 39.99rem) {
+  main.has-cta-bar ~ .assistant-launcher {
+    bottom: 9.5rem;
+  }
+}
+
+/*
+  Mensagens de erro: ícone de alerta (círculo com "!") antes do texto, na cor do
+  texto. Substitui o vermelho: o erro é marcado por forma, não por cor.
+*/
+[role="alert"].text-erro {
+  font-weight: 500;
+}
+[role="alert"].text-erro::before {
+  content: "";
+  display: inline-block;
+  width: 1.05em;
+  height: 1.05em;
+  margin-right: 0.4em;
+  vertical-align: -0.17em;
+  background-color: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9.5'/%3E%3Cpath d='M12 7.5v5.5M12 16.5h.01'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9.5'/%3E%3Cpath d='M12 7.5v5.5M12 16.5h.01'/%3E%3C/svg%3E") center / contain no-repeat;
 }

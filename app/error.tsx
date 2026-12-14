@@ -12,7 +12,7 @@ export default function ErrorPage({ error, reset }: { error: Error & { digest?: 
         <h1 className="mt-3 text-3xl">Não foi possível abrir esta página</h1>
         <p className="mt-4 text-tecido">Tente novamente. Se o problema continuar, volte ao início ou fale com nossa equipe.</p>
         <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
-          <button type="button" onClick={reset} className="h-11 rounded-md bg-marcador px-5 font-medium text-radiopaco">
+          <button type="button" onClick={reset} className="h-11 rounded-md bg-marcador px-5 font-semibold text-marcador-ink">
             Tentar novamente
           </button>
           <Link href="/" className="inline-flex h-11 items-center justify-center rounded-md border border-marca/30 px-5 font-medium text-marca">

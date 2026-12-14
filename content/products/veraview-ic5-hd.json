@@ -1,0 +1,77 @@
+{
+  "slug": "veraview-ic5-hd",
+  "name": "Veraview IC5 HD",
+  "brand": "J. Morita",
+  "model": "Veraview IC5 HD",
+  "category": "imagem-3d",
+  "order": 4,
+  "tagline": "Panorâmico digital 2D J. Morita",
+  "summary": "O Veraview IC5 HD é o equipamento de radiografia panorâmica 2D da J. Morita. Indicado para clínicas e centros que precisam de panorâmica digital com a confiabilidade e a assistência técnica oficial da marca no Brasil.",
+  "image": {
+    "src": "/images/products/imagem-em-breve.jpg",
+    "alt": "Imagem do Veraview IC5 HD em breve"
+  },
+  "gallery": [],
+  "highlights": [
+    {
+      "label": "Categoria",
+      "value": "Radiografia 2D"
+    },
+    {
+      "label": "Exame",
+      "value": "Panorâmica"
+    }
+  ],
+  "specGroups": [
+    {
+      "title": "Geral",
+      "items": [
+        {
+          "label": "Nome comercial",
+          "value": "Veraview IC5 HD",
+          "mono": false
+        },
+        {
+          "label": "Fabricante",
+          "value": "J. Morita Mfg. Corp., Kyoto, Japão",
+          "mono": false
+        },
+        {
+          "label": "Programas panorâmicos",
+          "value": "Sob consulta",
+          "mono": false
+        },
+        {
+          "label": "Tempo de exposição",
+          "value": "Sob consulta",
+          "mono": false
+        }
+      ]
+    }
+  ],
+  "fovs": [],
+  "sections": [
+    {
+      "title": "Assistência técnica e garantia",
+      "paragraphs": [
+        "Venda e assistência técnica pela Scientific Dental, empresa indicada pela J. Morita no Brasil, com técnicos próprios treinados pela fabricante."
+      ],
+      "verificar": [
+        "Prazo de garantia e SLA: confirmar antes de publicar."
+      ]
+    }
+  ],
+  "downloads": [],
+  "related": [
+    "veraview-x800",
+    "veraviewepocs-3d",
+    "i-dixel"
+  ],
+  "verificar": [
+    "Ficha técnica oficial J. Morita: enviar para substituir os valores 'Sob consulta'.",
+    "Foto oficial em alta resolução: hoje a página usa o placeholder 'Imagem em breve'.",
+    "Número de registro ANVISA a exibir.",
+    "Folder, manual e treinamentos (PDF) para a área de downloads.",
+    "Confirmar programas, tempos de exposição e versões (com ou sem cefalostato)."
+  ]
+}

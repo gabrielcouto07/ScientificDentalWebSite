@@ -1,0 +1,35 @@
+[
+  {
+    "key": "geral",
+    "title": "Atendimento técnico",
+    "items": [
+      {
+        "q": "Como abro um chamado técnico?",
+        "a": "Pelo formulário desta página, pelo telefone de suporte (31) 2112-1903, pelo e-mail suporte@scientificdental.com.br ou pelo WhatsApp. O assistente do site também encaminha o chamado com os seus dados.",
+        "verificar": false
+      },
+      {
+        "q": "Quais informações devo ter em mãos?",
+        "a": "Modelo do equipamento, número de série (na etiqueta do aparelho), cidade da clínica, a mensagem ou o código de erro exibido e, se possível, uma foto da tela. Isso acelera o diagnóstico.",
+        "verificar": true
+      },
+      {
+        "q": "Qual o horário do suporte humano?",
+        "a": "Segunda a quinta, das 08:00 às 18:00, e sexta, das 08:00 às 17:30. Fora desse horário, o assistente do site registra o pedido e a equipe retorna no próximo período de atendimento.",
+        "verificar": false
+      },
+      {
+        "q": "A Scientific Dental atende equipamentos J. Morita comprados antes do encerramento da J. Morita Brasil?",
+        "a": "A página oficial da J. Morita indica a Scientific Dental para vendas e assistência técnica de raios X e endodontia no Brasil. Fale com o suporte informando o modelo e o número de série para avaliarmos o seu caso.",
+        "verificar": true
+      }
+    ]
+  },
+  { "key": "veraview-x800", "title": "Veraview X800", "product": "veraview-x800", "items": [] },
+  { "key": "veraviewepocs-3d", "title": "Veraviewepocs 3D R100", "product": "veraviewepocs-3d", "items": [] },
+  { "key": "3d-accuitomo-170", "title": "3D Accuitomo 170", "product": "3d-accuitomo-170", "items": [] },
+  { "key": "i-dixel", "title": "i-Dixel", "product": "i-dixel", "items": [] },
+  { "key": "tri-auto-zx-2", "title": "Tri Auto ZX2", "product": "tri-auto-zx-2", "items": [] },
+  { "key": "root-zx-mini", "title": "Root ZX mini", "product": "localizador-apical-root-zx-mini", "items": [] },
+  { "key": "impressoras-dry", "title": "Impressoras DryView", "product": "impressora-5950", "items": [] }
+]

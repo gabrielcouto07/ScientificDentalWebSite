@@ -5,8 +5,8 @@
  * Regra de cor: a cor do fabricante é dado, não cromo. Ela só aparece no filete
  * do cartão de produto, no chip de filtro e no traço do eyebrow da página do
  * produto, porque nesses lugares "quem fabricou" é a informação que o elemento
- * comunica. Nunca em botão, link, título ou fundo de seção. Nunca texto branco
- * sobre o laranja Carestream (2,6:1, reprova AA). Ver docs/DESIGN-PLAN.md.
+ * comunica. Nunca em botão, link, título ou fundo de seção. As cores ficam dentro
+ * da paleta do brandbook: Morita = Teal, Carestream = Cinza Escuro. Ver docs/DESIGN-PLAN.md.
  */
 export type BrandKey = "morita" | "carestream" | "scientific";
 

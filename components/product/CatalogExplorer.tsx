@@ -5,11 +5,12 @@ import { useDeferredValue, useSyncExternalStore, ViewTransition, type ReactNode 
 import { ProductCard, type ProductCardData } from "@/components/product/ProductCard";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
-import { ArrowRightIcon, CloseIcon } from "@/components/ui/Icons";
+import { ArrowRightIcon, CloseIcon, ColumnsIcon } from "@/components/ui/Icons";
+import { CATEGORY_GROUPS, type CategoryGroupKey } from "./category-groups";
 import { BRAND_ORDER, BRANDS, brandKeyOf, isBrandKey, type BrandKey } from "@/lib/brands";
 import { cn } from "@/lib/utils";
 
-export type CatalogCategory = { slug: string; name: string; shortName: string; description: string };
+export type CatalogCategory = { slug: string; name: string; shortName: string; description: string; group?: CategoryGroupKey };
 
 type Props = { products: ProductCardData[]; categories: CatalogCategory[] };
 type BrandFilter = BrandKey | "all";
@@ -148,9 +149,23 @@ export function CatalogExplorer({ products, categories }: Props) {
                 </div>
               </Container>
             ) : (
-              sections.map((c, ci) => (
+              sections.map((c, ci) => {
+                const group = c.group ? CATEGORY_GROUPS[c.group] : null;
+                const newGroup = group && (ci === 0 || sections[ci - 1].group !== c.group);
+                return (
+                <div key={c.slug}>
+                {newGroup && (
+                  <div className="border-y border-escala bg-marca-tint/60">
+                    <Container className="flex flex-col gap-1 py-5 sm:flex-row sm:items-baseline sm:justify-between">
+                      <h2 className="text-lg font-semibold text-marca sm:text-xl">
+                        {group.title}
+                        <span className="ml-2 text-sm font-medium text-teal-escuro">{group.brandNote}</span>
+                      </h2>
+                      <p className="text-sm text-tecido">{group.description}</p>
+                    </Container>
+                  </div>
+                )}
                 <section
-                  key={c.slug}
                   id={c.slug}
                   aria-labelledby={`${c.slug}-title`}
                   className={cn("scroll-mt-36", ci % 2 === 1 && "bg-osso")}
@@ -158,13 +173,19 @@ export function CatalogExplorer({ products, categories }: Props) {
                   <Container className="py-14 sm:py-16">
                     <div className={cn(!filtering && "reveal", "flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between")}>
                       <div className="max-w-2xl">
-                        <h2 id={`${c.slug}-title`} className="text-2xl sm:text-3xl">
+                        <h3 id={`${c.slug}-title`} className="text-2xl sm:text-3xl">
                           <Link href={`/produtos/${c.slug}`} className="inline-flex items-center gap-2 hover:underline">
                             {c.name}
                             <ArrowRightIcon size={22} className="text-marca" />
                           </Link>
-                        </h2>
+                        </h3>
                         <p className="mt-2 text-tecido">{c.description}</p>
+                        {c.slug === "imagem-3d" && (
+                          <Link href="/produtos/comparar" className="link mt-3 inline-flex items-center gap-1.5 text-sm font-medium text-marca">
+                            <ColumnsIcon size={16} className="text-teal-escuro" />
+                            Comparar tomógrafos lado a lado
+                          </Link>
+                        )}
                       </div>
                       <p className="font-mono text-xs text-tecido">
                         {c.items.length} {c.items.length === 1 ? "item" : "itens"}
@@ -186,7 +207,9 @@ export function CatalogExplorer({ products, categories }: Props) {
                     </div>
                   </Container>
                 </section>
-              ))
+                </div>
+                );
+              })
             )}
           </div>
         </ViewTransition>
@@ -211,7 +234,7 @@ function ChipGroup({ label, children }: { label: string; children: ReactNode }) 
 /**
  * Chip de filtro. Ativo = preenchido em Marca (a cor da interface). O tick
  * colorido do fabricante identifica a prateleira e some no estado ativo,
- * para o laranja nunca encostar em texto branco.
+ * para a cor do fabricante nunca encostar em texto branco.
  */
 function Chip({
   active,

@@ -1,0 +1,75 @@
+{
+  "slug": "i-dixel",
+  "name": "i-Dixel",
+  "brand": "J. Morita",
+  "model": "i-Dixel",
+  "category": "imagem-3d",
+  "order": 5,
+  "tagline": "Software de imagem J. Morita para os tomógrafos e panorâmicos",
+  "summary": "O i-Dixel é o software de imagem da J. Morita usado com os tomógrafos e panorâmicos da marca: aquisição, visualização, reconstrução e exportação de exames. A equipe da Scientific Dental apoia a instalação, a configuração e o treinamento do seu time.",
+  "image": {
+    "src": "/images/products/imagem-em-breve.jpg",
+    "alt": "Imagem do software i-Dixel em breve"
+  },
+  "gallery": [],
+  "highlights": [
+    {
+      "label": "Tipo",
+      "value": "Software"
+    },
+    {
+      "label": "Usado com",
+      "value": "X800 · R100 · Accuitomo"
+    }
+  ],
+  "specGroups": [
+    {
+      "title": "Geral",
+      "items": [
+        {
+          "label": "Nome comercial",
+          "value": "i-Dixel",
+          "mono": false
+        },
+        {
+          "label": "Desenvolvedor",
+          "value": "J. Morita",
+          "mono": false
+        },
+        {
+          "label": "Requisitos de sistema",
+          "value": "Sob consulta",
+          "mono": false
+        },
+        {
+          "label": "Licenciamento",
+          "value": "Sob consulta",
+          "mono": false
+        }
+      ]
+    }
+  ],
+  "fovs": [],
+  "sections": [
+    {
+      "title": "Instalação e treinamento",
+      "paragraphs": [
+        "A Scientific Dental instala, configura e treina a equipe no uso do i-Dixel junto com o equipamento. Materiais de apoio ficam disponíveis na Área do Cliente."
+      ],
+      "verificar": [
+        "Confirmar escopo de instalação/treinamento e se i-Dixel Web é vendido separadamente."
+      ]
+    }
+  ],
+  "downloads": [],
+  "related": [
+    "veraview-x800",
+    "veraviewepocs-3d",
+    "3d-accuitomo-170"
+  ],
+  "verificar": [
+    "Requisitos mínimos de computador e licenciamento: enviar documento oficial.",
+    "Captura de tela oficial para substituir o placeholder 'Imagem em breve'.",
+    "Confirmar se o i-Dixel é vendido avulso ou só com o equipamento (o produto não tem preço; a página serve de apoio)."
+  ]
+}

@@ -40,3 +40,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# documentos de briefing do cliente (contêm credenciais; nunca versionar)
+*.docx

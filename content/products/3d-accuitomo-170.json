@@ -1,0 +1,107 @@
+{
+  "slug": "3d-accuitomo-170",
+  "name": "3D Accuitomo 170",
+  "brand": "J. Morita",
+  "model": "3D Accuitomo 170",
+  "category": "imagem-3d",
+  "order": 3,
+  "tagline": "Tomógrafo CBCT dedicado da J. Morita",
+  "summary": "O 3D Accuitomo 170 é o tomógrafo cone beam dedicado da linha J. Morita, pensado para centros de radiologia que trabalham com tomografia 3D como exame principal. Fale com um especialista da Scientific Dental para receber a ficha técnica completa e comparar com o Veraview X800 e o Veraviewepocs 3D R100.",
+  "image": {
+    "src": "/images/products/imagem-em-breve.jpg",
+    "alt": "Imagem do 3D Accuitomo 170 em breve"
+  },
+  "gallery": [],
+  "highlights": [
+    {
+      "label": "Categoria",
+      "value": "Tomografia 3D"
+    },
+    {
+      "label": "Comparativo",
+      "value": "X800 · R100"
+    }
+  ],
+  "specGroups": [
+    {
+      "title": "Geral",
+      "items": [
+        {
+          "label": "Nome comercial",
+          "value": "3D Accuitomo 170",
+          "mono": false
+        },
+        {
+          "label": "Fabricante",
+          "value": "J. Morita Mfg. Corp., Kyoto, Japão",
+          "mono": false
+        },
+        {
+          "label": "Configurações",
+          "value": "Sob consulta",
+          "mono": false
+        }
+      ]
+    },
+    {
+      "title": "CBCT",
+      "items": [
+        {
+          "label": "Tempo de varredura",
+          "value": "Sob consulta",
+          "mono": false
+        },
+        {
+          "label": "Voxel",
+          "value": "Sob consulta",
+          "mono": false
+        },
+        {
+          "label": "Resolução espacial",
+          "value": "Sob consulta",
+          "mono": false
+        },
+        {
+          "label": "Campos de visão",
+          "value": "Sob consulta",
+          "mono": false
+        }
+      ]
+    }
+  ],
+  "fovs": [],
+  "sections": [
+    {
+      "title": "Software e fluxo de trabalho",
+      "paragraphs": [
+        "Trabalha com o i-Dixel, o software de imagem J. Morita, para aquisição, reconstrução e exportação DICOM."
+      ],
+      "verificar": [
+        "Confirmar versão do i-Dixel e recursos inclusos."
+      ]
+    },
+    {
+      "title": "Assistência técnica e garantia",
+      "paragraphs": [
+        "Venda e assistência técnica pela Scientific Dental, empresa indicada pela J. Morita no Brasil, com técnicos próprios treinados pela fabricante."
+      ],
+      "verificar": [
+        "Prazo de garantia e SLA: confirmar antes de publicar."
+      ]
+    }
+  ],
+  "downloads": [],
+  "related": [
+    "veraview-x800",
+    "veraviewepocs-3d",
+    "i-dixel"
+  ],
+  "verificar": [
+    "Ficha técnica oficial J. Morita: enviar para substituir os valores 'Sob consulta'.",
+    "Foto oficial em alta resolução: hoje a página usa o placeholder 'Imagem em breve'.",
+    "Número de registro ANVISA a exibir.",
+    "Folder, manual e treinamentos (PDF) para a área de downloads.",
+    "Lista de FOV, voxel e tempos de varredura para o comparativo de tomógrafos (/produtos/comparar).",
+    "Confirmar se o modelo segue em linha de venda no Brasil."
+  ]
+}

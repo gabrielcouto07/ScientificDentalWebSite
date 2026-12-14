@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { LeadForm } from "@/components/forms/LeadForm";
+import { FaqList } from "@/components/support/FaqList";
+import { SupportNav } from "@/components/support/SupportNav";
 import { Button, ButtonArrow } from "@/components/ui/Button";
-import { ClockIcon, HeadsetIcon, MailIcon, PackageIcon, PhoneIcon, ShieldCheckIcon, UsersIcon, WrenchIcon } from "@/components/ui/Icons";
+import { ArrowRightIcon, BookIcon, ClockIcon, DownloadIcon, HeadsetIcon, LockIcon, MailIcon, PackageIcon, PhoneIcon, ShieldCheckIcon, SparkIcon, UsersIcon, WrenchIcon } from "@/components/ui/Icons";
 import { PageHero } from "@/components/ui/PageHero";
 import { Section } from "@/components/ui/Section";
-import { getSite } from "@/lib/content";
+import { getFaq, getProduct, getSite } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 import { whatsappLink, whatsappMessages } from "@/lib/whatsapp";
@@ -22,6 +25,9 @@ export const metadata: Metadata = pageMetadata({
  */
 export default function SuportePage() {
   const site = getSite();
+  // Grupos cujo produto ainda não existe no catálogo perdem o link (evita 404).
+  const faq = getFaq().map((g) => (g.product && !getProduct(g.product) ? { ...g, product: undefined } : g));
+  const serviceIcons = { instalacao: PackageIcon, preventiva: ShieldCheckIcon, corretiva: WrenchIcon, calibracao: SparkIcon } as const;
   const whatsappHref = whatsappLink(whatsappMessages.support);
 
   const steps = [
@@ -79,6 +85,30 @@ export default function SuportePage() {
           </ul>
         }
       />
+      <SupportNav current="/suporte" />
+
+      <Section
+        id="tecnico"
+        eyebrow="Suporte técnico"
+        title="Serviços de assistência"
+        lead="Do primeiro dia de uso à rotina de manutenção, a mesma equipe técnica treinada pela fabricante acompanha o seu equipamento."
+      >
+        {/* VERIFICAR: escopo e condições de cada serviço (site.json → services) */}
+        <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {site.services.map((svc, i) => {
+            const Icon = serviceIcons[svc.key as keyof typeof serviceIcons] ?? WrenchIcon;
+            return (
+              <li key={svc.key} className={cn("card reveal p-6", i % 2 === 1 && "reveal-delay-1")}>
+                <span className="flex h-11 w-11 items-center justify-center rounded-md bg-teal-claro text-teal-escuro">
+                  <Icon size={21} />
+                </span>
+                <h3 className="mt-5 text-lg font-semibold">{svc.title}</h3>
+                <p className="mt-2 text-sm text-tecido">{svc.text}</p>
+              </li>
+            );
+          })}
+        </ul>
+      </Section>
 
       <Section id="como-abrir" eyebrow="Passo a passo" title="Como abrir um chamado" tone="osso">
         <ol className="grid gap-5 md:grid-cols-3">
@@ -132,6 +162,50 @@ export default function SuportePage() {
           ))}
         </ul>
         {/* VERIFICAR: nomes e condições dos contratos oferecidos */}
+      </Section>
+
+      <Section
+        id="faq"
+        eyebrow="Dúvidas frequentes"
+        title="Perguntas frequentes"
+        lead="Respostas rápidas sobre o atendimento e sobre cada equipamento. Não encontrou? O assistente do site e a equipe de suporte ajudam."
+      >
+        <FaqList groups={faq} />
+      </Section>
+
+      <Section id="manuais" eyebrow="Documentação" title="Manuais e documentos técnicos" tone="osso">
+        <div className="grid gap-5 md:grid-cols-3">
+          <Link href="/downloads?tipo=manual" className="card card-hover reveal flex flex-col p-6">
+            <span className="flex h-11 w-11 items-center justify-center rounded-md bg-marca-tint text-marca">
+              <DownloadIcon size={21} />
+            </span>
+            <span className="mt-5 text-lg font-semibold text-marca">Manuais públicos</span>
+            <span className="mt-2 text-sm text-tecido">Manuais do operador, folders e catálogos liberados para download na área centralizada.</span>
+            <span className="mt-auto inline-flex items-center gap-1.5 pt-5 text-sm font-medium text-teal-escuro">
+              Ir para downloads <ArrowRightIcon size={15} />
+            </span>
+          </Link>
+          <Link href="/area-do-cliente" className="card card-hover reveal reveal-delay-1 flex flex-col p-6">
+            <span className="flex h-11 w-11 items-center justify-center rounded-md bg-marca text-radiopaco">
+              <LockIcon size={20} />
+            </span>
+            <span className="mt-5 text-lg font-semibold text-marca">Material restrito a clientes</span>
+            <span className="mt-2 text-sm text-tecido">Treinamentos, guias técnicos e vídeos por equipamento, na Área do Cliente (Legacy SD e Hub ConnectTech).</span>
+            <span className="mt-auto inline-flex items-center gap-1.5 pt-5 text-sm font-medium text-teal-escuro">
+              Acessar a Área do Cliente <ArrowRightIcon size={15} />
+            </span>
+          </Link>
+          <Link href="/suporte/onevolumeviewer" className="card card-hover reveal reveal-delay-2 flex flex-col p-6">
+            <span className="flex h-11 w-11 items-center justify-center rounded-md bg-teal-claro text-teal-escuro">
+              <BookIcon size={20} />
+            </span>
+            <span className="mt-5 text-lg font-semibold text-marca">OneVolumeViewer</span>
+            <span className="mt-2 text-sm text-tecido">Visualizador de exames 3D, cases para visualização e informações sobre o Hub ConnectTech.</span>
+            <span className="mt-auto inline-flex items-center gap-1.5 pt-5 text-sm font-medium text-teal-escuro">
+              Ver OneVolumeViewer <ArrowRightIcon size={15} />
+            </span>
+          </Link>
+        </div>
       </Section>
 
       <Section id="chamado" eyebrow="Chamado" title="Abrir chamado técnico" lead={site.supportCopy.requestLead}>

@@ -4,7 +4,7 @@ import type { Fov } from "@/lib/content";
  * Os campos de visão desenhados em escala real, em vista lateral: a largura
  * é o diâmetro, a altura é a altura do volume. FOVs de mesmo diâmetro ficam
  * aninhados com a base alinhada. Barra de escala de 50 mm em Marcador
- * (linha de medição, o único uso do vermelho num painel escuro).
+ * (linha de medição em Teal, a cor de acento do brandbook).
  *
  * O hover é feito por CSS, e a tabela abaixo carrega toda a informação.
  */

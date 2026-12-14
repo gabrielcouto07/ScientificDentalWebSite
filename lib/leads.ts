@@ -50,6 +50,8 @@ const KIND_LABEL: Record<Lead["kind"], string> = {
   contato: "Contato pelo site",
   suporte: "Chamado técnico",
   produto: "Orçamento de produto",
+  morita: "Encontre um Morita (enviar lista de clínicas)",
+  acesso: "Pedido de acesso à Área do Cliente",
 };
 
 function renderText(lead: Lead): string {
@@ -66,6 +68,11 @@ function renderText(lead: Lead): string {
     lead.equipment ? `Equipamento de interesse: ${lead.equipment}` : null,
     lead.operation ? `Tipo de operação: ${lead.operation}` : null,
     lead.timeline ? `Prazo estimado: ${lead.timeline}` : null,
+    lead.cep ? `CEP: ${lead.cep}` : null,
+    lead.specialty ? `Especialidade/interesse: ${lead.specialty}` : null,
+    lead.cnpj ? `CNPJ: ${lead.cnpj}` : null,
+    lead.serial ? `Nº de série do equipamento: ${lead.serial}` : null,
+    lead.profile ? `Perfil solicitado: ${lead.profile}` : null,
     lead.message ? `\nMensagem:\n${lead.message}` : null,
     "",
     `Origem: ${lead.sourcePath || "-"}`,

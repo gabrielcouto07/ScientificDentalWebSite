@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import { Container } from "./Container";
 import { Eyebrow } from "./Section";
+import { WaveLines } from "./WaveLines";
 
 type Props = {
   eyebrow?: string;
@@ -26,6 +27,7 @@ export function PageHero({ eyebrow, title, lead, breadcrumb, actions, aside, com
   return (
     <section className={cn("surface-hero relative overflow-hidden border-b border-escala", className)}>
       <div aria-hidden className="grid-dots pointer-events-none absolute inset-x-0 top-0 h-full opacity-60" />
+      <WaveLines lines={26} className="absolute -right-40 -top-24 h-[150%] w-[60rem] max-w-none opacity-50" />
       <Container
         className={cn(
           "relative grid gap-10 lg:grid-cols-12 lg:items-end",

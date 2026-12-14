@@ -3,6 +3,7 @@ import { LeadForm } from "@/components/forms/LeadForm";
 import { Container } from "@/components/ui/Container";
 import Link from "next/link";
 import { ArrowUpRightIcon, ClockIcon, MailIcon, MapPinIcon, PhoneIcon, UsersIcon, WhatsAppIcon } from "@/components/ui/Icons";
+import { MapEmbed } from "@/components/ui/MapEmbed";
 import { PageHero } from "@/components/ui/PageHero";
 import { getSite } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
@@ -115,6 +116,24 @@ export default function ContatoPage() {
                 ))}
               </dl>
             </Channel>
+            <Channel icon={<ArrowUpRightIcon size={18} />} label="Redes sociais">
+              <ul className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
+                {[
+                  { key: "instagram", label: "Instagram" },
+                  { key: "youtube", label: "YouTube" },
+                  { key: "linkedin", label: "LinkedIn" },
+                ]
+                  .filter(({ key }) => site.social[key])
+                  .map(({ key, label }) => (
+                    <li key={key}>
+                      <a href={site.social[key]} className="inline-flex items-center gap-1 font-medium text-marca hover:underline" target="_blank" rel="noopener">
+                        {label}
+                        <ArrowUpRightIcon size={13} />
+                      </a>
+                    </li>
+                  ))}
+              </ul>
+            </Channel>
             <p className="mt-2 text-xs text-tecido">
               Filiais e equipe regional em todo o país; a sede administrativa e técnica fica em Belo Horizonte.
               {/* VERIFICAR: endereços das filiais para listar aqui */}
@@ -134,6 +153,16 @@ export default function ContatoPage() {
             />
           </div>
         </div>
+        <section aria-labelledby="mapa-title" className="reveal mt-12 sm:mt-16">
+          <div className="mb-5 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+            <h2 id="mapa-title" className="text-2xl sm:text-3xl">Como chegar à sede</h2>
+            <a href={site.address.mapsUrl} className="link inline-flex items-center gap-1 text-sm" target="_blank" rel="noopener">
+              Abrir rota no Google Maps
+              <ArrowUpRightIcon size={14} />
+            </a>
+          </div>
+          <MapEmbed address={site.address} className="h-80 sm:h-96" />
+        </section>
       </Container>
     </main>
   );

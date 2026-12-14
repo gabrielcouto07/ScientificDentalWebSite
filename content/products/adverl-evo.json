@@ -1,0 +1,76 @@
+{
+  "slug": "adverl-evo",
+  "name": "AdvErl EVO",
+  "brand": "J. Morita",
+  "model": "AdvErl EVO",
+  "category": "laser",
+  "order": 60,
+  "tagline": "Laser odontológico J. Morita",
+  "summary": "O AdvErl EVO é o laser odontológico da J. Morita, apresentado pela Scientific Dental para implantodontia e demais aplicações clínicas indicadas pelo fabricante. Fale com um especialista para conhecer indicações, acessórios e condições.",
+  "image": {
+    "src": "/images/products/imagem-em-breve.jpg",
+    "alt": "Imagem do laser AdvErl EVO em breve"
+  },
+  "gallery": [],
+  "highlights": [
+    {
+      "label": "Categoria",
+      "value": "Laser odontológico"
+    },
+    {
+      "label": "Especialidade",
+      "value": "Implantodontia"
+    }
+  ],
+  "specGroups": [
+    {
+      "title": "Geral",
+      "items": [
+        {
+          "label": "Nome comercial",
+          "value": "AdvErl EVO",
+          "mono": false
+        },
+        {
+          "label": "Fabricante",
+          "value": "J. Morita Mfg. Corp., Kyoto, Japão",
+          "mono": false
+        },
+        {
+          "label": "Tipo de laser",
+          "value": "Sob consulta",
+          "mono": false
+        },
+        {
+          "label": "Pontas e acessórios",
+          "value": "Sob consulta",
+          "mono": false
+        }
+      ]
+    }
+  ],
+  "fovs": [],
+  "sections": [
+    {
+      "title": "Assistência técnica e garantia",
+      "paragraphs": [
+        "Venda e assistência técnica pela Scientific Dental, empresa indicada pela J. Morita no Brasil, com técnicos próprios treinados pela fabricante."
+      ],
+      "verificar": [
+        "Prazo de garantia e SLA: confirmar antes de publicar."
+      ]
+    }
+  ],
+  "downloads": [],
+  "related": [
+    "tri-auto-zx-2",
+    "localizador-apical-root-zx-mini"
+  ],
+  "verificar": [
+    "Ficha técnica oficial J. Morita: enviar para substituir os valores 'Sob consulta'.",
+    "Foto oficial em alta resolução: hoje a página usa o placeholder 'Imagem em breve'.",
+    "Número de registro ANVISA a exibir.",
+    "Folder, manual e treinamentos (PDF) para a área de downloads.",
+    "Confirmar indicações clínicas e especialidades a comunicar (briefing cita Implantodontia)."
+  ]
+}

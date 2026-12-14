@@ -11,7 +11,7 @@ const base =
   "active:translate-y-px disabled:pointer-events-none disabled:opacity-60";
 
 /**
- * primary        = Marcador. Uma por tela. Texto branco: 4,86:1.
+ * primary        = Marcador (Teal do brandbook). Uma por tela. Texto Naval: 4,81:1 (branco reprovaria: 3,71:1).
  * secondary      = contorno Marca sobre superfície clara.
  * contrast       = preenchido em Marca: ação forte que não é a primária (ex.: aceite de cookies).
  * inverse        = contorno branco, dentro de superfície escura.
@@ -21,7 +21,7 @@ const base =
  */
 const variants: Record<Variant, string> = {
   primary:
-    "bg-marcador text-radiopaco shadow-[0_1px_2px_rgb(214_48_43/0.25),0_8px_20px_-10px_rgb(214_48_43/0.6)] hover:bg-marcador-hover hover:shadow-[0_2px_4px_rgb(214_48_43/0.25),0_12px_28px_-10px_rgb(214_48_43/0.65)] hover:-translate-y-0.5",
+    "bg-marcador text-marcador-ink font-semibold shadow-[0_1px_2px_rgb(44_146_150/0.25),0_8px_20px_-10px_rgb(44_146_150/0.6)] hover:bg-marcador-hover hover:shadow-[0_2px_4px_rgb(44_146_150/0.25),0_12px_28px_-10px_rgb(44_146_150/0.65)] hover:-translate-y-0.5",
   secondary: "border border-marca/30 bg-radiopaco text-marca hover:border-marca hover:bg-marca-tint",
   contrast: "bg-marca text-radiopaco hover:bg-marca-claro shadow-soft",
   inverse: "border border-radiopaco/35 text-radiopaco hover:border-radiopaco hover:bg-radiopaco/10",

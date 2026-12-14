@@ -23,6 +23,21 @@ const CATEGORY_TO_OPTION: Record<string, number> = {
   intraoral: 3,
   "insumos-e-impressao": 3,
   "protecao-e-acessorios": 4,
+  laser: 7,
+};
+
+/**
+ * Produtos com opção própria na etapa 1 (índice em content/forms.json).
+ * Têm prioridade sobre o mapa por categoria. i-Dixel (software) fica sem
+ * pré-seleção de propósito: a pessoa escolhe o equipamento ao qual ele se liga.
+ */
+const PRODUCT_TO_OPTION: Record<string, number> = {
+  "veraview-x800": 0,
+  "veraviewepocs-3d": 1,
+  "3d-accuitomo-170": 5,
+  "veraview-ic5-hd": 6,
+  "adverl-evo": 7,
+  "sensor-ix": 8,
 };
 
 /**
@@ -33,8 +48,8 @@ const CATEGORY_TO_OPTION: Record<string, number> = {
 function buildPrefill(): QuotePrefill {
   const products: Record<string, string> = {};
   for (const p of getProducts()) {
-    if (p.slug === "veraview-x800") products[p.slug] = EQUIPMENT_OPTIONS[0].value;
-    else if (p.slug === "veraviewepocs-3d") products[p.slug] = EQUIPMENT_OPTIONS[1].value;
+    if (p.slug === "i-dixel") continue;
+    if (PRODUCT_TO_OPTION[p.slug] !== undefined) products[p.slug] = EQUIPMENT_OPTIONS[PRODUCT_TO_OPTION[p.slug]].value;
     else if (CATEGORY_TO_OPTION[p.category] !== undefined) products[p.slug] = EQUIPMENT_OPTIONS[CATEGORY_TO_OPTION[p.category]].value;
   }
   const categories: Record<string, string> = {};

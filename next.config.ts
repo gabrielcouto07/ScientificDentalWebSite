@@ -52,7 +52,8 @@ const nextConfig: NextConfig = {
         ],
       },
       {
-        source: "/downloads/:path*",
+        // :path+ (e não :path*) para o cache longo valer só para os arquivos, não para a página /downloads.
+        source: "/downloads/:path+",
         headers: [{ key: "Cache-Control", value: "public, max-age=604800, stale-while-revalidate=86400" }],
       },
     ];

@@ -180,7 +180,7 @@ export function CareersForm({ hrEmail, className }: { hrEmail: string; className
             className={cn(
               "mt-1.5 flex cursor-pointer flex-col items-center justify-center gap-3 rounded-lg border-2 border-dashed px-5 py-7 text-center transition-[border-color,background-color] duration-150",
               "has-[:focus-visible]:border-marca has-[:focus-visible]:shadow-focus",
-              dragging ? "border-marca bg-marca-tint" : cvError ? "border-marcador bg-marcador-tint/40" : "border-escala bg-osso hover:border-tecido",
+              dragging ? "border-marca bg-marca-tint" : cvError ? "border-erro bg-erro-tint/40" : "border-escala bg-osso hover:border-tecido",
               file && "hidden",
             )}
           >
@@ -218,7 +218,7 @@ export function CareersForm({ hrEmail, className }: { hrEmail: string; className
               <button
                 type="button"
                 onClick={clearFile}
-                className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md text-tecido transition-colors hover:bg-radiopaco hover:text-marcador"
+                className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md text-tecido transition-colors hover:bg-radiopaco hover:text-erro"
                 aria-label={`Remover ${file.name}`}
               >
                 <CloseIcon size={18} />
@@ -227,7 +227,7 @@ export function CareersForm({ hrEmail, className }: { hrEmail: string; className
           )}
 
           {cvError && (
-            <p id="careers-cv-error" role="alert" className="mt-1.5 text-sm text-marcador">
+            <p id="careers-cv-error" role="alert" className="mt-1.5 text-sm text-erro">
               {cvError}
             </p>
           )}
@@ -245,7 +245,7 @@ export function CareersForm({ hrEmail, className }: { hrEmail: string; className
       </div>
 
       {state.status === "error" && (
-        <p role="alert" className="mt-4 rounded-md bg-marcador-tint px-3.5 py-2.5 text-sm text-marcador-hover">
+        <p role="alert" className="mt-4 rounded-md bg-erro-tint px-3.5 py-2.5 text-sm text-erro">
           {state.message}
         </p>
       )}

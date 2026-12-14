@@ -26,6 +26,26 @@
       "hint": "Aventais, lençol de chumbo, barita, afastadores"
     },
     {
+      "value": "Tomógrafo CBCT 3D Accuitomo 170",
+      "label": "Tomógrafo 3D Accuitomo 170",
+      "hint": "CBCT dedicado J. Morita"
+    },
+    {
+      "value": "Panorâmico 2D Veraview IC5 HD",
+      "label": "Panorâmico 2D",
+      "hint": "Veraview IC5 HD"
+    },
+    {
+      "value": "Laser odontológico AdvErl EVO",
+      "label": "Laser odontológico",
+      "hint": "AdvErl EVO"
+    },
+    {
+      "value": "Sensor intraoral iX",
+      "label": "Sensor intraoral",
+      "hint": "iX, radiografia intraoral digital"
+    },
+    {
       "value": "Ainda não sei, quero orientação",
       "label": "Ainda não sei",
       "hint": "Um especialista ajuda a dimensionar"

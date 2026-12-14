@@ -3,6 +3,9 @@ import { Container } from "@/components/ui/Container";
 import { PackageIcon, ShieldCheckIcon, TruckIcon, WhatsAppIcon } from "@/components/ui/Icons";
 import { Picture } from "@/components/ui/Picture";
 import { Viewer } from "@/components/ui/Viewer";
+import { WaveLines } from "@/components/ui/WaveLines";
+import { AnniversarySeal } from "@/components/site/AnniversarySeal";
+import type { SiteConfig } from "@/lib/content";
 import { withDimensions } from "@/lib/content";
 
 /**
@@ -31,10 +34,11 @@ const TRUST = [
  * radiografia à direita. O fundo tem um gradiente leve e uma grade de pontos
  * que desvanece; os blocos entram com uma animação curta e escalonada.
  */
-export function Hero({ whatsappHref }: { whatsappHref: string }) {
+export function Hero({ whatsappHref, anniversary }: { whatsappHref: string; anniversary: SiteConfig["anniversary"] }) {
   return (
     <section aria-labelledby="hero-title" className="surface-hero relative overflow-hidden">
       <div aria-hidden className="grid-dots pointer-events-none absolute inset-x-0 top-0 h-[38rem] opacity-70" />
+      <WaveLines className="absolute -right-24 top-0 h-full w-[70rem] max-w-none opacity-70 sm:-right-10" />
       <Container className="relative grid gap-12 py-14 sm:py-20 lg:grid-cols-12 lg:items-center lg:gap-10 lg:py-28">
         <div className="lg:col-span-6">
           <p className="animate-rise inline-flex items-center gap-2.5 rounded-full border border-escala bg-radiopaco/80 py-1.5 pl-2 pr-4 text-sm font-medium text-marca shadow-soft backdrop-blur">
@@ -99,6 +103,12 @@ export function Hero({ whatsappHref }: { whatsappHref: string }) {
 
         <div className="relative lg:col-span-6 lg:pl-6">
           <div className="animate-rise relative" style={{ animationDelay: "160ms" }}>
+            {/* Selo comemorativo (briefing §5.1): canto livre do painel, fora da área da imagem útil */}
+            <AnniversarySeal
+              anniversary={anniversary}
+              size={104}
+              className="absolute -left-5 -top-10 z-10 hidden drop-shadow-[0_10px_24px_rgb(20_21_46/0.35)] sm:block lg:-left-10"
+            />
             <Viewer
               aspect="5/4"
               elevated

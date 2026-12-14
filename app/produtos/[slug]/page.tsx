@@ -20,6 +20,8 @@ import {
 } from "@/lib/content";
 import { breadcrumbJsonLd, pageMetadata, productJsonLd } from "@/lib/seo";
 import { cn } from "@/lib/utils";
+import { CATEGORY_GROUPS } from "@/components/product/category-groups";
+import { ColumnsIcon } from "@/components/ui/Icons";
 import { quoteWhatsappLink, whatsappMessages } from "@/lib/whatsapp";
 
 type Params = { slug: string };
@@ -76,7 +78,7 @@ export default async function ProdutoOuCategoriaPage({ params }: { params: Promi
         <PageHero
           compact
           breadcrumb={<Breadcrumb items={[{ name: "Produtos", href: "/produtos" }, { name: category.name }]} />}
-          eyebrow="Categoria"
+          eyebrow={category.group ? `${CATEGORY_GROUPS[category.group].title} · ${CATEGORY_GROUPS[category.group].brandNote}` : "Categoria"}
           title={category.name}
           lead={category.description}
           actions={
@@ -103,9 +105,17 @@ export default async function ProdutoOuCategoriaPage({ params }: { params: Promi
           }
         />
         <Container className="py-12 sm:py-16">
-          <p className="font-mono text-xs text-tecido">
-            {products.length} {products.length === 1 ? "item" : "itens"}
-          </p>
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <p className="font-mono text-xs text-tecido">
+              {products.length} {products.length === 1 ? "item" : "itens"}
+            </p>
+            {category.slug === "imagem-3d" && (
+              <Button href="/produtos/comparar" variant="secondary" size="sm">
+                <ColumnsIcon size={16} className="text-teal-escuro" />
+                Comparar tomógrafos
+              </Button>
+            )}
+          </div>
           <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {products.map((p, i) => (
               <ProductCard

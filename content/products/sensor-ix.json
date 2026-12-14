@@ -1,0 +1,81 @@
+{
+  "slug": "sensor-ix",
+  "name": "iX",
+  "brand": "J. Morita",
+  "model": "iX",
+  "category": "intraoral",
+  "order": 29,
+  "tagline": "Sensor intraoral digital J. Morita",
+  "summary": "O iX é o sensor intraoral digital da J. Morita. Leva a radiografia periapical para o fluxo digital, com suporte técnico da Scientific Dental. Consulte um especialista para tamanhos, compatibilidade e software.",
+  "image": {
+    "src": "/images/products/imagem-em-breve.jpg",
+    "alt": "Imagem do sensor intraoral iX em breve"
+  },
+  "gallery": [],
+  "highlights": [
+    {
+      "label": "Categoria",
+      "value": "Sensor intraoral"
+    },
+    {
+      "label": "Fluxo",
+      "value": "Digital"
+    }
+  ],
+  "specGroups": [
+    {
+      "title": "Geral",
+      "items": [
+        {
+          "label": "Nome comercial",
+          "value": "iX",
+          "mono": false
+        },
+        {
+          "label": "Fabricante",
+          "value": "J. Morita",
+          "mono": false
+        },
+        {
+          "label": "Tamanhos de sensor",
+          "value": "Sob consulta",
+          "mono": false
+        },
+        {
+          "label": "Conexão",
+          "value": "Sob consulta",
+          "mono": false
+        },
+        {
+          "label": "Software compatível",
+          "value": "Sob consulta",
+          "mono": false
+        }
+      ]
+    }
+  ],
+  "fovs": [],
+  "sections": [
+    {
+      "title": "Assistência técnica e garantia",
+      "paragraphs": [
+        "Venda e assistência técnica pela Scientific Dental, empresa indicada pela J. Morita no Brasil, com técnicos próprios treinados pela fabricante."
+      ],
+      "verificar": [
+        "Prazo de garantia e SLA: confirmar antes de publicar."
+      ]
+    }
+  ],
+  "downloads": [],
+  "related": [
+    "posicionadores-autoclavaveis",
+    "i-dixel"
+  ],
+  "verificar": [
+    "Ficha técnica oficial J. Morita: enviar para substituir os valores 'Sob consulta'.",
+    "Foto oficial em alta resolução: hoje a página usa o placeholder 'Imagem em breve'.",
+    "Número de registro ANVISA a exibir.",
+    "Folder, manual e treinamentos (PDF) para a área de downloads.",
+    "Briefing lista o iX em 'Endodontia'; a página o colocou em 'Intraoral'. Confirmar a categoria."
+  ]
+}

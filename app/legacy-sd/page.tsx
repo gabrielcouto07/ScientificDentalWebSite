@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Button, ButtonArrow } from "@/components/ui/Button";
-import { CheckIcon, GraduationIcon, HeadsetIcon, SparkIcon, UsersIcon, WhatsAppIcon } from "@/components/ui/Icons";
+import { CheckIcon, GraduationIcon, HeadsetIcon, LockIcon, SparkIcon, UsersIcon, WhatsAppIcon } from "@/components/ui/Icons";
 import { PageHero } from "@/components/ui/PageHero";
 import { Section } from "@/components/ui/Section";
 import { getSite } from "@/lib/content";
@@ -106,6 +106,26 @@ export default function LegacySdPage() {
               <ButtonArrow />
             </Button>
           </div>
+        </div>
+      </Section>
+
+      <Section id="area-do-cliente" tone="osso" compact>
+        <div className="card reveal flex flex-col items-start gap-5 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
+          <div className="flex items-start gap-4">
+            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md bg-marca text-radiopaco">
+              <LockIcon size={20} />
+            </span>
+            <div>
+              <p className="text-xl font-semibold text-marca">Já é cliente? Acesse a Área do Cliente</p>
+              <p className="mt-1 text-sm text-tecido">
+                Aulas, vídeos e materiais do Legacy SD e do Hub ConnectTech, liberados no momento da compra do equipamento.
+              </p>
+            </div>
+          </div>
+          <Button href="/area-do-cliente" size="lg">
+            Área do Cliente
+            <ButtonArrow />
+          </Button>
         </div>
       </Section>
     </main>

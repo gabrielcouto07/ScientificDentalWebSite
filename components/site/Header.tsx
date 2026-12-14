@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
-import { ArrowRightIcon, ChevronDownIcon, CloseIcon, MenuIcon, PhoneIcon, WhatsAppIcon } from "@/components/ui/Icons";
+import { ArrowRightIcon, ChevronDownIcon, CloseIcon, ColumnsIcon, LockIcon, MenuIcon, PhoneIcon, WhatsAppIcon } from "@/components/ui/Icons";
 import { cn } from "@/lib/utils";
 import { Logo } from "./Logo";
 
@@ -23,14 +23,28 @@ type Props = {
   whatsappHref: string;
 };
 
+/**
+ * Menu principal na ordem do briefing v2 (§4): Sobre nós, Produtos, Eventos,
+ * Suporte, Downloads, Encontre um Morita, Área do Cliente. "Produtos" é o
+ * mega-menu, inserido depois do primeiro item.
+ */
 const NAV = [
-  { href: "/a-scientific", label: "A Scientific" },
+  { href: "/a-scientific", label: "Sobre nós" },
+  { href: "/eventos", label: "Eventos" },
   { href: "/suporte", label: "Suporte" },
+  { href: "/downloads", label: "Downloads" },
+  { href: "/encontre-um-morita", label: "Encontre um Morita" },
+];
+
+/** Páginas que saíram da barra principal, mas continuam no menu do celular e no rodapé. */
+const SECONDARY = [
   { href: "/legacy-sd", label: "Legacy SD" },
-  { href: "/conteudo", label: "Conteúdo" },
+  { href: "/conteudo", label: "Conteúdo e casos clínicos" },
   { href: "/contato", label: "Contato" },
   { href: "/trabalhe-conosco", label: "Trabalhe conosco" },
 ];
+
+const CLIENT_AREA = { href: "/area-do-cliente", label: "Área do Cliente" };
 
 /** Estado "rolou mais de 12 px" lido como store externa, sem setState em effect. */
 function subscribeScroll(cb: () => void) {
@@ -159,7 +173,7 @@ export function Header({ categories, phone, whatsappHref }: Props) {
       className={cn(
         "sticky top-0 z-40 border-b transition-[background-color,border-color,box-shadow] duration-200",
         condensed || megaOpen
-          ? "border-escala bg-radiopaco/90 shadow-[0_1px_0_rgb(38_36_67/0.04),0_8px_24px_-16px_rgb(38_36_67/0.25)] backdrop-blur-md"
+          ? "border-escala bg-radiopaco/90 shadow-[0_1px_0_rgb(20_21_46/0.04),0_8px_24px_-16px_rgb(20_21_46/0.25)] backdrop-blur-md"
           : "border-transparent bg-radiopaco",
       )}
       onMouseLeave={scheduleClose}
@@ -177,8 +191,8 @@ export function Header({ categories, phone, whatsappHref }: Props) {
         </Link>
 
         <nav aria-label="Principal" className="hidden items-center lg:flex">
-          <NavLink href="/a-scientific" active={isActive("/a-scientific")}>
-            A Scientific
+          <NavLink href={NAV[0].href} active={isActive(NAV[0].href)}>
+            {NAV[0].label}
           </NavLink>
           <button
             ref={megaButtonRef}
@@ -204,6 +218,11 @@ export function Header({ categories, phone, whatsappHref }: Props) {
               {item.label}
             </NavLink>
           ))}
+          <NavLink href={CLIENT_AREA.href} active={isActive(CLIENT_AREA.href)}>
+            <LockIcon size={15} className="text-teal-escuro xl:mr-1" />
+            {/* Entre 1024 e 1279 px só o cadeado cabe; o rótulo segue para leitores de tela. */}
+            <span className="sr-only xl:not-sr-only">{CLIENT_AREA.label}</span>
+          </NavLink>
         </nav>
 
         <div className="flex shrink-0 items-center gap-1 sm:gap-2">
@@ -253,7 +272,7 @@ export function Header({ categories, phone, whatsappHref }: Props) {
         onMouseEnter={cancelClose}
       >
         <Container className="py-8">
-          <div className="grid grid-cols-5 gap-4">
+          <div className="grid grid-cols-[repeat(auto-fit,minmax(10.5rem,1fr))] gap-4">
             {categories.map((cat) => (
               <div key={cat.slug} className="group rounded-lg p-4 transition-colors hover:bg-osso">
                 <Link href={`/produtos/${cat.slug}`} className="text-sm font-semibold text-marca">
@@ -273,10 +292,16 @@ export function Header({ categories, phone, whatsappHref }: Props) {
             ))}
           </div>
           <div className="mt-6 flex items-center justify-between border-t border-escala pt-5 text-sm">
-            <Link href="/produtos" className="inline-flex items-center gap-1.5 font-medium text-marca hover:underline">
-              Todos os produtos
-              <ArrowRightIcon size={16} />
-            </Link>
+            <span className="flex items-center gap-6">
+              <Link href="/produtos" className="inline-flex items-center gap-1.5 font-medium text-marca hover:underline">
+                Todos os produtos
+                <ArrowRightIcon size={16} />
+              </Link>
+              <Link href="/produtos/comparar" className="inline-flex items-center gap-1.5 font-medium text-marca hover:underline">
+                <ColumnsIcon size={16} className="text-teal-escuro" />
+                Comparar tomógrafos
+              </Link>
+            </span>
             <span className="inline-flex items-center gap-2 text-tecido">
               <span className="inline-block h-2 w-2 rounded-full bg-sucesso" aria-hidden />
               Assistência técnica oficial J. Morita no Brasil
@@ -298,8 +323,8 @@ export function Header({ categories, phone, whatsappHref }: Props) {
         <Container className="flex min-h-full flex-col py-4">
           <button type="button" className="mb-2 flex items-center gap-2 self-end rounded-md p-3 text-marca" onClick={() => { closeAll(); mobileButtonRef.current?.focus(); }}>Fechar menu <CloseIcon size={20} /></button>
           <nav aria-label="Principal, celular" className="flex flex-col divide-y divide-escala">
-            <Link href="/a-scientific" className="py-4 text-lg font-medium text-marca">
-              A Scientific
+            <Link href={NAV[0].href} className="py-4 text-lg font-medium text-marca">
+              {NAV[0].label}
             </Link>
             <details className="group py-4" open={produtosActive}>
               <summary className="flex cursor-pointer list-none items-center justify-between text-lg font-medium text-marca marker:content-none">
@@ -323,9 +348,12 @@ export function Header({ categories, phone, whatsappHref }: Props) {
                     </ul>
                   </li>
                 ))}
-                <li>
+                <li className="flex flex-wrap gap-x-5 gap-y-2">
                   <Link href="/produtos" className="link text-sm">
                     Todos os produtos
+                  </Link>
+                  <Link href="/produtos/comparar" className="link text-sm">
+                    Comparar tomógrafos
                   </Link>
                 </li>
               </ul>
@@ -335,6 +363,17 @@ export function Header({ categories, phone, whatsappHref }: Props) {
                 {item.label}
               </Link>
             ))}
+            <Link href={CLIENT_AREA.href} className="flex items-center gap-2 py-4 text-lg font-medium text-marca">
+              <LockIcon size={18} className="text-teal-escuro" />
+              {CLIENT_AREA.label}
+            </Link>
+            <div className="flex flex-wrap gap-x-5 gap-y-1 py-4">
+              {SECONDARY.map((item) => (
+                <Link key={item.href} href={item.href} className="py-1.5 text-base text-tecido hover:text-marca">
+                  {item.label}
+                </Link>
+              ))}
+            </div>
           </nav>
           <div className="mt-auto space-y-3 border-t border-escala py-6">
             <Button href="/orcamento" size="lg" className="w-full">

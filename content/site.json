@@ -62,7 +62,9 @@
   "foundedYear": 1977,
   "dentalSinceYear": 2005,
   "social": {
-    "instagram": "https://www.instagram.com/scientificdental/"
+    "instagram": "https://www.instagram.com/scientificdental/",
+    "youtube": "https://www.youtube.com/channel/UCw7p2Eb9xEQBL1u7qrMSlPg",
+    "linkedin": "https://br.linkedin.com/company/scientificdental"
   },
   "brands": [
     "J. Morita",
@@ -134,11 +136,135 @@
     "team: '8 técnicos nacionais, 3 radiologistas' vem de sd-hit.com/morita-abro. Confirmar números atuais.",
     "emails: o site usa .com.br e a página da Morita usa .com. Confirmar o canônico.",
     "Confirmar SLA de suporte, estoque de peças em Belo Horizonte, condições de visita e contratos antes de publicar compromissos específicos.",
-    "whatsappQuote: número informado como (31) 7141-9833 (8 dígitos, sem o 9 inicial de celular). Confirmar se o WhatsApp de orçamentos é 553171419833 ou 5531971419833."
+    "whatsappQuote: número informado como (31) 7141-9833 (8 dígitos, sem o 9 inicial de celular). Confirmar se o WhatsApp de orçamentos é 553171419833 ou 5531971419833.",
+    "anniversary: o briefing (maio/2026) pede selo '20 anos'. Pelo ano de entrada na odontologia (2005), em 2026 seriam 21. Confirmar o texto do selo e até quando ele fica no ar.",
+    "awards: confirmar anos e nome exato dos prêmios Carestream, e enviar imagens de troféus/certificados (briefing §5.3).",
+    "timeline: anos de fundação do grupo e da indicação oficial J. Morita não confirmados; enviar marcos reais da história de 20 anos (briefing §5.2).",
+    "communities: enviar os links de convite das comunidades de WhatsApp (Radiologistas e Especialidades). Enquanto isso, o botão abre conversa no WhatsApp comercial.",
+    "oneVolumeViewer: enviar o instalador (ou link oficial) do OneVolumeViewer, os cases para visualização e o texto sobre o Hub ConnectTech.",
+    "services: descrição dos serviços técnicos redigida a partir do briefing §5.6.1; confirmar escopo e condições."
   ],
   "supportCopy": {
     "response": "Prazo informado no atendimento",
     "parts": "Disponibilidade sob consulta",
     "requestLead": "Conte o que está acontecendo para que a equipe de assistência avalie o seu chamado."
+  },
+  "anniversary": {
+    "years": 20,
+    "label": "20 anos",
+    "since": 2005,
+    "caption": "20 anos de radiologia odontológica"
+  },
+  "mission": {
+    "mission": "Atender todas as demandas de uma clínica de radiologia odontológica.",
+    "vision": "Entregar a melhor tecnologia de imagem pelo melhor preço, atendendo radiologistas em todo o mercado.",
+    "values": [
+      "Proximidade e respeito ao cliente",
+      "Adição de valor",
+      "Renovação constante",
+      "Transparência"
+    ]
+  },
+  "awards": [
+    {
+      "title": "Bicampeã Global em Vendas J. Morita",
+      "issuer": "J. Morita Corporation",
+      "year": 2025,
+      "highlight": true,
+      "description": "Reconhecimento global concedido pela J. Morita Corporation a cada dois anos. A Scientific Dental conquistou o bicampeonato; o prêmio mais recente foi recebido em 2025.",
+      "image": null
+    },
+    {
+      "title": "Maior volume em vendas",
+      "issuer": "Carestream",
+      "year": null,
+      "highlight": false,
+      "description": "Reconhecimentos concedidos pela Carestream pelo desempenho em volume de vendas, colocando a Scientific Dental entre os distribuidores de maior destaque da marca no Brasil.",
+      "image": null
+    }
+  ],
+  "timeline": [
+    {
+      "year": 1977,
+      "title": "Fundação do grupo Scientific",
+      "text": "O grupo inicia sua trajetória no mercado de imagem.",
+      "verificar": true
+    },
+    {
+      "year": 2005,
+      "title": "Entrada na odontologia",
+      "text": "A Scientific adquire a maior empresa de equipamentos e filmes dentais do Brasil e nasce a Scientific Dental.",
+      "verificar": false
+    },
+    {
+      "year": null,
+      "title": "Indicação oficial da J. Morita",
+      "text": "Com o encerramento da J. Morita Brasil, a fabricante passa a indicar a Scientific Dental para vendas e assistência técnica de raios X e endodontia.",
+      "verificar": true
+    },
+    {
+      "year": 2025,
+      "title": "Bicampeonato global J. Morita",
+      "text": "Segundo título de campeã global em vendas J. Morita e nova identidade visual da marca.",
+      "verificar": false
+    },
+    {
+      "year": 2025,
+      "title": "20 anos de Scientific Dental",
+      "text": "Duas décadas dedicadas à radiologia odontológica, com técnicos próprios e cobertura nacional.",
+      "verificar": false
+    }
+  ],
+  "services": [
+    {
+      "key": "instalacao",
+      "title": "Instalação",
+      "text": "Instalação e entrega técnica do equipamento, com orientação à equipe da clínica."
+    },
+    {
+      "key": "preventiva",
+      "title": "Manutenção preventiva",
+      "text": "Revisões periódicas para manter o equipamento dentro da especificação do fabricante."
+    },
+    {
+      "key": "corretiva",
+      "title": "Manutenção corretiva",
+      "text": "Diagnóstico e reparo com técnicos treinados pela fabricante e peças originais."
+    },
+    {
+      "key": "calibracao",
+      "title": "Calibração",
+      "text": "Ajustes e verificações para preservar a qualidade de imagem e a dose correta."
+    }
+  ],
+  "communities": [
+    {
+      "slug": "radiologistas",
+      "name": "Comunidade de Radiologistas",
+      "audience": "Radiologistas odontológicos",
+      "text": "Troca de experiências, novidades de equipamentos, casos e convites para aulas e eventos.",
+      "url": null
+    },
+    {
+      "slug": "especialidades",
+      "name": "Comunidade de Especialidades Odontológicas",
+      "audience": "Endodontistas, implantodontistas, ortodontistas e demais especialidades",
+      "text": "Conteúdo sobre diagnóstico por imagem aplicado a cada especialidade e agenda de eventos.",
+      "url": null
+    }
+  ],
+  "oneVolumeViewer": {
+    "name": "OneVolumeViewer",
+    "downloadUrl": null,
+    "summary": "Visualizador de volumes tomográficos J. Morita: abre exames 3D enviados pelo centro de radiologia, sem precisar do software completo de aquisição.",
+    "hubName": "Hub ConnectTech"
+  },
+  "portal": {
+    "name": "Área do Cliente",
+    "programs": [
+      "Legacy SD",
+      "Hub ConnectTech"
+    ],
+    "status": "em-implantacao"
   }
 }

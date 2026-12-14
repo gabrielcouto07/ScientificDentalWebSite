@@ -22,7 +22,7 @@ export function toCardData(p: Product): ProductCardData {
  *
  * O filete de 2 px antes do nome do fabricante é a única cor de parceiro no
  * cartão: identifica a prateleira (Morita, Carestream, marca própria) sem virar
- * decoração. O texto fica em Tecido: laranja como texto reprova AA.
+ * decoração. O texto fica em Tecido, nunca na cor do fabricante.
  *
  * A foto é um <ViewTransition> com o mesmo nome da foto do hero do produto,
  * então ao clicar ela "vira" a imagem grande em vez de sumir e reaparecer.
