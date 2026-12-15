@@ -33,10 +33,18 @@ Execute `npm run portal:admin` e retire a senha da configuração local em segui
 Área do Cliente e abra **Gerenciar contas** para criar, editar, desativar ou excluir contas de
 clientes. O formulário **Solicitar acesso** continua encaminhando pedidos à equipe pelos canais de leads.
 
-No desenvolvimento o banco local fica em `.client-data/portal.db`. Na Vercel, configure
-`CLIENT_DATABASE_URL` e `CLIENT_DATABASE_AUTH_TOKEN` para um banco libSQL remoto e use o mesmo
-banco ao executar `npm run portal:admin`. Em hospedagem Node com disco persistente, também é
-possível apontar `CLIENT_DATABASE_URL` para um arquivo `file:` em um volume privado.
+Também é possível executar `npm run portal:client` com `CLIENT_ACCOUNT_NAME`,
+`CLIENT_ACCOUNT_EMAIL` e `CLIENT_ACCOUNT_PASSWORD`. Para alterar a senha de uma conta existente
+e encerrar suas sessões abertas, execute `npm run portal:reset-password` com
+`CLIENT_ACCOUNT_EMAIL` e `CLIENT_ACCOUNT_PASSWORD`. Use apenas o banco do ambiente desejado
+e forneça as senhas por variáveis de ambiente.
+
+No desenvolvimento o banco local fica em `.client-data/portal.db`. Na Vercel, a integração do Turso
+fornece `TURSO_DATABASE_URL` e `TURSO_AUTH_TOKEN`. Também é possível configurar explicitamente
+`CLIENT_DATABASE_URL` e `CLIENT_DATABASE_AUTH_TOKEN` para um banco libSQL remoto. Use estas duas
+variáveis ao executar os comandos administrativos localmente para operar no banco remoto.
+Em hospedagem Node com disco persistente, `CLIENT_DATABASE_URL` também aceita um arquivo
+`file:` em um volume privado.
 
 O catálogo usa os vídeos incorporados na página original do Legacy SD, com títulos obtidos do YouTube.
 Edite `content/legacy-videos.json` para atualizar vídeos e categorias e `lib/legacy-content.ts` para
