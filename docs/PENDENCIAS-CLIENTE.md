@@ -466,7 +466,7 @@ Resposta / documento: ____________________
 
 ### Área do Cliente (Legacy SD e Hub ConnectTech)
 
-A página `/area-do-cliente` apresenta o portal, mantém o acesso à plataforma atual do Legacy SD e recebe pedidos de acesso (CNPJ e aprovação manual). Ela não tem login, não esconde conteúdo e não hospeda arquivos restritos. O portal é um produto separado, como diz o próprio Dimensionamento técnico. As decisões abaixo vêm antes de qualquer orçamento.
+A Área do Cliente já oferece login provisório, gerenciamento manual de contas e uma biblioteca com o acervo da página pública do Legacy SD. Os pedidos de acesso continuam chegando à equipe para avaliação. As decisões abaixo dizem respeito à migração e à versão definitiva do portal.
 
 - [ ] Plataforma do portal: aplicação própria integrada a este site ou WordPress com plugins (proposta b.sol). Define custo recorrente, prazo e quem mantém. — Dimensionamento técnico §8.
   Resposta: ____________________

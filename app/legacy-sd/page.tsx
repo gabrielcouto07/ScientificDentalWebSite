@@ -118,7 +118,7 @@ export default function LegacySdPage() {
             <div>
               <p className="text-xl font-semibold text-marca">Já é cliente? Acesse a Área do Cliente</p>
               <p className="mt-1 text-sm text-tecido">
-                Aulas, vídeos e materiais do Legacy SD e do Hub ConnectTech, liberados no momento da compra do equipamento.
+                Vídeos, depoimentos e materiais da comunidade Legacy SD.
               </p>
             </div>
           </div>

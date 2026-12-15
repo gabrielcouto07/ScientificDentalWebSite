@@ -1,0 +1,50 @@
+.loginShell {
+  display: grid;
+  overflow: hidden;
+  border: 1px solid var(--color-escala);
+  border-radius: var(--radius-lg);
+  background: var(--color-radiopaco);
+}
+
+.loginCover {
+  display: flex;
+  align-items: flex-end;
+  min-height: 14rem;
+  padding: clamp(1.5rem, 5vw, 3.5rem);
+  background:
+    linear-gradient(0deg, var(--color-naval) 1%, rgb(20 21 46 / 44%) 67%, rgb(20 21 46 / 15%)),
+    url("/images/clinical/x800-r100-arcada-960.webp") center 41% / cover no-repeat,
+    var(--color-naval);
+}
+
+.libraryHero {
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background:
+    linear-gradient(90deg, var(--color-naval) 12%, rgb(20 21 46 / 96%) 37%, rgb(20 21 46 / 26%)),
+    url("/images/clinical/x800-r100-arcada-960.webp") right 45% / min(63rem, 85%) auto no-repeat,
+    var(--color-naval);
+}
+
+.entryDialog {
+  position: fixed;
+  inset: 0;
+  width: min(calc(100% - 2rem), 51rem);
+  max-height: calc(100dvh - 2rem);
+  margin: auto;
+  overscroll-behavior: contain;
+  border-radius: var(--radius-lg);
+  background: var(--color-radiopaco);
+  color: var(--color-marca);
+  box-shadow: var(--shadow-panel);
+}
+
+.entryDialog::backdrop {
+  background: rgb(20 21 46 / 78%);
+}
+
+@media (min-width: 56rem) {
+  .loginShell {
+    grid-template-columns: 1.15fr 1fr;
+  }
+}

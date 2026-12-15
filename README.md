@@ -24,6 +24,26 @@ npm run validate:content
 Formulários funcionam sem configurar nada: em desenvolvimento o lead é impresso no terminal.
 Para entregar de verdade, copie `.env.example` para `.env.local` e preencha o webhook e/ou SMTP.
 
+### Área do Cliente
+
+A biblioteca Legacy SD fica em `/area-do-cliente`. O acesso provisório usa e-mail e senha.
+Para criar a primeira conta administrativa, defina `CLIENT_ADMIN_NAME`, `CLIENT_ADMIN_EMAIL` e
+`CLIENT_ADMIN_PASSWORD` (12 a 128 caracteres) no ambiente local ou temporariamente em `.env.local`.
+Execute `npm run portal:admin` e retire a senha da configuração local em seguida. Entre pela
+Área do Cliente e abra **Gerenciar contas** para criar, editar, desativar ou excluir contas de
+clientes. O formulário **Solicitar acesso** continua encaminhando pedidos à equipe pelos canais de leads.
+
+No desenvolvimento o banco local fica em `.client-data/portal.db`. Na Vercel, configure
+`CLIENT_DATABASE_URL` e `CLIENT_DATABASE_AUTH_TOKEN` para um banco libSQL remoto e use o mesmo
+banco ao executar `npm run portal:admin`. Em hospedagem Node com disco persistente, também é
+possível apontar `CLIENT_DATABASE_URL` para um arquivo `file:` em um volume privado.
+
+O catálogo usa os vídeos incorporados na página original do Legacy SD, com títulos obtidos do YouTube.
+Edite `content/legacy-videos.json` para atualizar vídeos e categorias e `lib/legacy-content.ts` para
+atualizar os materiais de leitura. O login protege a biblioteca. A visibilidade de cada vídeo
+nos links diretos depende da configuração do YouTube. A migração de contas e de acervos
+privados de outras plataformas depende da definição do fluxo de acesso e do fornecimento desses dados.
+
 ### Se o navegador insistir em mostrar uma versão antiga
 
 Vários projetos desta máquina já rodaram em `localhost:3000`, e o navegador trata essa porta como

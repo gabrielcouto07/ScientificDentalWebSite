@@ -355,6 +355,10 @@
     text-decoration-thickness: 2px;
   }
 }
+main.client-portal ~ :is(.wa-float, .assistant-launcher, .assistant-panel) {
+  display: none;
+}
+
 .on-dark .link:hover,
 .viewer .link:hover {
   color: var(--color-radiopaco);

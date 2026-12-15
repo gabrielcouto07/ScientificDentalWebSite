@@ -94,7 +94,7 @@ export function SelectField({ id, label, hint, error, optional, options, placeho
         aria-invalid={error ? true : undefined}
         aria-describedby={describedBy(id, hint, error)}
         required={!optional}
-        defaultValue={props.defaultValue ?? ""}
+        defaultValue={props.value === undefined ? props.defaultValue ?? "" : undefined}
       >
         {placeholder && (
           <option value="" disabled>
