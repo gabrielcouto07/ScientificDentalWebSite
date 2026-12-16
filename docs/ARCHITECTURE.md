@@ -142,7 +142,7 @@ Product fields: `name`, `brand`, `category`, `tagline`, `summary` and `image` bu
 | Folder/file | Role |
 | --- | --- |
 | `public/images/products/` | Product photos. Many filenames have width suffixes and `.avif`, `.webp`, `.jpg` variants; these are generated versions of the same image, not separate products. |
-| `public/images/hero/` | Home hero clinical image and generated variants. |
+| `public/images/hero/` | Home hero machine cutout (Veraview X800, transparent; built by `npm run hero-image`) and the previous clinical image, no longer used. |
 | `public/images/clinical/` | Clinical images and generated variants. |
 | `public/images/manifest.json` | Generated image dimensions and variant paths; read by `lib/content.ts`. |
 | `public/brand/` | Official normal/white SVG logos and PNG versions; used by `Logo.tsx`. |

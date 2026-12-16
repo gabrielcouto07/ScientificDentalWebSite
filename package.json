@@ -13,6 +13,7 @@
     "test": "node --test",
     "validate:content": "node scripts/validate-content.mjs",
     "images": "node scripts/process-images.mjs",
+    "hero-image": "node scripts/build-hero-machine.mjs",
     "brand-assets": "python scripts/build-brand-assets.py",
     "web-config": "node scripts/generate-web-config.mjs",
     "typecheck": "tsc --noEmit"

@@ -137,6 +137,7 @@ suaves e sombras tingidas; revelação ao rolar sem JavaScript.
 - IBM Plex Sans para texto (700 só no h1); IBM Plex Mono só para grandezas com unidade (µm, kV,
   mm, prazos, datas, protocolo).
 - Radiografia sempre em painel escuro (`Viewer`); foto de produto sempre em fundo branco/Osso.
+  O hero da home mostra o Veraview X800 recortado sobre palco Osso (`npm run hero-image` gera o arquivo).
 - Movimento: hero entra escalonado, cartões sobem 3 px no hover, seções revelam ao rolar
   (`reveal`, via `animation-timeline: view()`). `prefers-reduced-motion` desliga tudo.
 - Header: todo item de menu é `whitespace-nowrap`; o que não cabe some por breakpoint (ver 9.4).
@@ -228,7 +229,7 @@ lidos de `content/redirects.json`.
 
 - Logos das fabricantes (J. Morita, Carestream) em vetor com autorização: hoje são wordmarks em texto.
 - Remedir Lighthouse após a revisão visual de 18/09.
-- Radiografias do hero e da seção clínica vieram de material J. Morita: trocar por exames de
+- Radiografias da seção clínica vieram de material J. Morita: trocar por exames de
   cliente com autorização.
 - Textos completos de artigos e casos ainda não migrados; casos estão em inglês.
 - Mapa real de cobertura depende da lista de filiais.

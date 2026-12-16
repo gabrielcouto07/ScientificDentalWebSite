@@ -1867,5 +1867,41 @@
         }
       ]
     }
+  },
+  "hero/veraview-x800-recorte": {
+    "width": 840,
+    "height": 972,
+    "from": "1400x1050",
+    "variants": {
+      "avif": [
+        {
+          "src": "/images/hero/veraview-x800-recorte-420.avif",
+          "w": 420
+        },
+        {
+          "src": "/images/hero/veraview-x800-recorte-640.avif",
+          "w": 640
+        },
+        {
+          "src": "/images/hero/veraview-x800-recorte-840.avif",
+          "w": 840
+        }
+      ],
+      "webp": [
+        {
+          "src": "/images/hero/veraview-x800-recorte-420.webp",
+          "w": 420
+        },
+        {
+          "src": "/images/hero/veraview-x800-recorte-640.webp",
+          "w": 640
+        },
+        {
+          "src": "/images/hero/veraview-x800-recorte-840.webp",
+          "w": 840
+        }
+      ],
+      "jpg": []
+    }
   }
 }

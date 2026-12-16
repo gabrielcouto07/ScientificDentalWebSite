@@ -488,3 +488,16 @@ aplicado no hero da home, no cabeçalho das páginas internas e no rodapé.
 
 Arquivos oficiais mantidos sem recolorir. Brandbook: mínimo 70 px de largura em tela, área de proteção
 "X" ao redor, sem sombra, contorno, distorção ou reorganização.
+
+## 11. Hero da home com o equipamento (16/12/2026)
+
+O cliente não quer uma radiografia como primeira imagem do site. O painel viewer do hero (seções 5, 6 e 9)
+deu lugar ao **Veraview X800**; as radiografias seguem na seção de casos clínicos, sempre em painel escuro.
+
+- **Palco claro** (`surface-stage`: Osso com luz Teal). A regra "foto de produto nunca em painel escuro"
+  continua valendo; o Azul Naval aparece só na faixa de legenda, que leva à página do produto.
+- **Recorte transparente** gerado por `scripts/build-hero-machine.mjs` (`npm run hero-image`) a partir da
+  foto de imprensa em perspectiva. A cor é neutralizada porque a tela da máquina tem um arco avermelhado.
+- Só a coluna ultrapassa o topo do painel; o braço branco fica sobre o tom para não perder contorno.
+- **Volume de exame** em Teal entre fonte e detector: desenha uma vez ao carregar (substitui a barra de
+  escala). É ilustrativo, sem escala. No celular, o rótulo "11 campos de visão" some.

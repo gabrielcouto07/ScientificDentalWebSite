@@ -79,7 +79,10 @@ const MAP = {
   "case-img-8-case3.1.jpg": "clinical/case3-1",
 };
 
-const manifest = {};
+// Parte do manifesto atual: entradas geradas por outros scripts (build-hero-machine.mjs) e
+// imagens ausentes da pasta de origem continuam válidas.
+const manifestFile = path.join(OUT, "manifest.json");
+const manifest = fs.existsSync(manifestFile) ? JSON.parse(fs.readFileSync(manifestFile, "utf8")) : {};
 for (const [file, dest] of Object.entries(MAP)) {
   const input = path.join(src, file);
   if (!fs.existsSync(input)) {
@@ -134,5 +137,5 @@ for (const [file, dest] of Object.entries(MAP)) {
     `${dest}.jpg  ${out.width}x${out.height}  (${(fs.statSync(outFile).size / 1024) | 0} KB)  variantes: ${widths.join("/")}`,
   );
 }
-fs.writeFileSync(path.join(OUT, "manifest.json"), JSON.stringify(manifest, null, 2));
+fs.writeFileSync(manifestFile, JSON.stringify(manifest, null, 2));
 console.log(`\nManifesto em public/images/manifest.json (${Object.keys(manifest).length} imagens).`);

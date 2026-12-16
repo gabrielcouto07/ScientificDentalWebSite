@@ -6,7 +6,7 @@ type ScaleBarProps = {
   label: string;
   /** Comprimento em px na tela */
   length?: number;
-  /** Desenha uma vez ao carregar. Só o hero usa isso. */
+  /** Desenha uma vez ao carregar. */
   animate?: boolean;
   className?: string;
 };

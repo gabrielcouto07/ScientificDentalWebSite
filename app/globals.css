@@ -332,6 +332,13 @@
     radial-gradient(60% 80% at 85% 10%, rgb(20 21 46 / 0.07) 0%, transparent 60%),
     radial-gradient(50% 60% at 10% 100%, rgb(44 146 150 / 0.07) 0%, transparent 60%);
 }
+/* Palco claro do equipamento (hero da home): Osso com luz Teal atrás da máquina */
+@utility surface-stage {
+  background-color: var(--color-osso);
+  background-image:
+    radial-gradient(75% 60% at 62% 32%, rgb(44 146 150 / 0.26) 0%, transparent 70%),
+    linear-gradient(180deg, var(--color-marca-tint) 0%, var(--color-osso) 100%);
+}
 @utility grid-dots {
   background-image: radial-gradient(rgb(20 21 46 / 0.12) 1px, transparent 1px);
   background-size: 22px 22px;

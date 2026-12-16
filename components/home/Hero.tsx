@@ -1,26 +1,25 @@
+import type { CSSProperties } from "react";
+import Link from "next/link";
 import { Button, ButtonArrow } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
-import { PackageIcon, ShieldCheckIcon, TruckIcon, WhatsAppIcon } from "@/components/ui/Icons";
+import { ArrowRightIcon, PackageIcon, ShieldCheckIcon, TruckIcon, WhatsAppIcon } from "@/components/ui/Icons";
 import { Picture } from "@/components/ui/Picture";
-import { Viewer } from "@/components/ui/Viewer";
 import { WaveLines } from "@/components/ui/WaveLines";
 import { AnniversarySeal } from "@/components/site/AnniversarySeal";
 import type { SiteConfig } from "@/lib/content";
 import { withDimensions } from "@/lib/content";
 
 /**
- * Imagem do hero: radiografia real, nunca foto de banco. Servida como
- * <picture> estático (AVIF/WebP/JPEG pré-codificados) para o LCP não depender
- * do otimizador de imagens em tempo de requisição.
- *
- * VERIFICAR: imagem de material J. Morita (catálogo do X800). Substituir por
- * exame feito em X800 de um cliente, com autorização, assim que o cliente enviar.
+ * Imagem do hero: o equipamento, recortado em fundo transparente para ficar de
+ * pé no palco claro (foto de produto nunca vai em painel escuro). Gerada por
+ * scripts/build-hero-machine.mjs. Servida como <picture> estático (AVIF/WebP
+ * pré-codificados) para o LCP não depender do otimizador de imagens.
  */
 const HERO_IMAGE = withDimensions({
-  src: "/images/hero/cbct-x800.jpg",
-  alt: "Corte tomográfico CBCT de alta resolução obtido com o Veraview X800, mostrando raízes e osso alveolar em detalhe",
-  width: 581,
-  height: 581,
+  src: "/images/hero/veraview-x800-recorte.webp",
+  alt: "Tomógrafo Veraview X800 da J. Morita em perspectiva: coluna, braço em C com fonte e detector, apoio de cabeça e painel de toque",
+  width: 840,
+  height: 972,
 });
 
 const TRUST = [
@@ -30,8 +29,8 @@ const TRUST = [
 ];
 
 /**
- * Hero em duas colunas: afirmação central à esquerda, painel viewer com a
- * radiografia à direita. O fundo tem um gradiente leve e uma grade de pontos
+ * Hero em duas colunas: afirmação central à esquerda, o Veraview X800
+ * num palco claro à direita. O fundo tem um gradiente leve e uma grade de pontos
  * que desvanece; os blocos entram com uma animação curta e escalonada.
  */
 export function Hero({ whatsappHref, anniversary }: { whatsappHref: string; anniversary: SiteConfig["anniversary"] }) {
@@ -101,50 +100,99 @@ export function Hero({ whatsappHref, anniversary }: { whatsappHref: string; anni
           </ul>
         </div>
 
-        <div className="relative lg:col-span-6 lg:pl-6">
-          <div className="animate-rise relative" style={{ animationDelay: "160ms" }}>
-            {/* Selo comemorativo (briefing §5.1): canto livre do painel, fora da área da imagem útil */}
-            <AnniversarySeal
-              anniversary={anniversary}
-              size={104}
-              className="absolute -left-5 -top-10 z-10 hidden drop-shadow-[0_10px_24px_rgb(20_21_46/0.35)] sm:block lg:-left-10"
-            />
-            <Viewer
-              aspect="5/4"
-              elevated
-              captionAlign="end"
-              scale={{ label: "10 mm", length: 96, animate: true }}
-              caption={
-                <>
-                  <span className="text-radiopaco">Veraview X800</span>
-                  <span>Ø40 × H40</span>
-                  <span>voxel 80 µm</span>
-                  <span>2,5 pl/mm</span>
-                </>
-              }
-            >
-              <Picture
-                image={HERO_IMAGE}
-                priority
-                fill
-                sizes="(min-width: 1024px) 45vw, (min-width: 640px) 90vw, 100vw"
-                className="object-cover"
-              />
-            </Viewer>
-            {/* Ficha flutuante: dado real, fora da área da imagem */}
-            <div className="card absolute -bottom-7 -left-8 hidden w-56 p-4 xl:block">
-              <p className="font-mono text-3xl font-medium text-marca">80 µm</p>
-              <p className="mt-1 text-xs leading-snug text-tecido">
-                Voxel mínimo do Veraview X800, o menor da categoria para diagnóstico endodôntico.
-              </p>
-            </div>
-            <div className="card absolute -top-5 right-4 hidden items-center gap-2 px-3.5 py-2.5 lg:flex">
-              <span className="h-2 w-2 rounded-full bg-marcador" aria-hidden />
-              <span className="text-xs font-medium text-marca">11 campos de visão</span>
-            </div>
-          </div>
+        <div className="lg:col-span-6 lg:pl-6">
+          <MachineStage anniversary={anniversary} />
         </div>
       </Container>
     </section>
+  );
+}
+
+/**
+ * Palco do equipamento: painel Osso com luz Teal; a máquina sai pelo topo do
+ * painel e a coluna termina atrás da faixa Naval. O volume em Teal entre fonte
+ * e detector marca onde o exame acontece (ilustrativo, não está em escala).
+ */
+function MachineStage({ anniversary }: { anniversary: SiteConfig["anniversary"] }) {
+  return (
+    <div className="animate-rise relative mx-auto max-w-[36rem] pt-4 sm:pt-6 lg:max-w-none" style={{ animationDelay: "160ms" }}>
+      <div className="relative flow-root rounded-xl shadow-lift">
+        <div aria-hidden className="surface-stage absolute inset-0 overflow-hidden rounded-xl ring-1 ring-escala">
+          <WaveLines lines={22} className="absolute -bottom-10 -right-40 h-full w-[46rem] max-w-none -scale-x-100 opacity-45" />
+        </div>
+
+        {/* Margem negativa: só a coluna ultrapassa o topo; o braço branco fica dentro, sobre o tom do painel */}
+        <div className="relative -mt-[4%] ml-[4%] w-[86%]">
+          <Picture
+            image={HERO_IMAGE}
+            priority
+            sizes="(min-width: 1280px) 490px, (min-width: 1024px) 38vw, (min-width: 640px) 495px, 80vw"
+            className="block h-auto w-full drop-shadow-[0_22px_26px_rgb(20_21_46/0.2)]"
+          />
+          <ScanVolume />
+        </div>
+
+        <AnniversarySeal
+          anniversary={anniversary}
+          size={96}
+          className="absolute -right-3 -top-9 hidden drop-shadow-[0_10px_24px_rgb(20_21_46/0.3)] sm:block lg:-right-5"
+        />
+
+        {/* Ficha flutuante: dado real, na área livre ao lado da coluna */}
+        <div className="card absolute bottom-[5.5rem] right-4 p-3.5 sm:right-6 sm:w-56 sm:p-4">
+          <p className="font-mono text-2xl font-medium text-marca sm:text-3xl">80 µm</p>
+          <p className="mt-1 text-xs leading-snug text-tecido">
+            Voxel mínimo
+            <span className="max-sm:sr-only"> do Veraview X800, o menor da categoria para diagnóstico endodôntico.</span>
+          </p>
+        </div>
+
+        <Link
+          href="/produtos/veraview-x800"
+          className="on-dark group relative flex min-h-14 items-center justify-between gap-4 rounded-b-xl bg-marca px-5 py-3.5 text-radiopaco transition-colors hover:bg-marca-claro focus-visible:-outline-offset-4"
+        >
+          <span className="flex flex-wrap items-baseline gap-x-4 gap-y-0.5">
+            <span className="font-semibold">Veraview X800</span>
+            <span className="text-sm text-escala">Panorâmica, cefalométrica e CBCT</span>
+          </span>
+          <span className="inline-flex shrink-0 items-center gap-1.5 text-sm font-medium">
+            <span>
+              Ver<span className="max-sm:sr-only"> equipamento</span>
+            </span>
+            <ArrowRightIcon size={16} className="transition-transform duration-200 group-hover:translate-x-0.5" />
+          </span>
+        </Link>
+      </div>
+    </div>
+  );
+}
+
+/** Volume de exame entre fonte e detector, nas coordenadas da foto (840 × 972). */
+function ScanVolume() {
+  const total = 1200;
+  const draw = {
+    pathLength: total,
+    strokeDasharray: total,
+    style: { "--draw-length": total, animationDelay: "500ms" } as CSSProperties,
+    className: "animate-draw",
+  };
+  return (
+    <>
+      <svg aria-hidden focusable={false} viewBox="0 0 840 972" className="pointer-events-none absolute inset-0 h-full w-full">
+        <path
+          d="M503 268a80 17 0 0 1 160 0V400a80 17 0 0 1 -160 0Z"
+          fill="var(--color-teal)"
+          fillOpacity={0.12}
+          className="animate-fade"
+          style={{ animationDelay: "900ms" }}
+        />
+        <g fill="none" stroke="var(--color-teal)" strokeWidth={1.5} strokeLinecap="round">
+          <path d="M503 268a80 17 0 0 1 160 0a80 17 0 0 1 -160 0" vectorEffect="non-scaling-stroke" {...draw} />
+          <path d="M503 268V400a80 17 0 0 0 160 0V268" vectorEffect="non-scaling-stroke" {...draw} />
+          <path d="M663 400L700 470H832" vectorEffect="non-scaling-stroke" {...draw} className="animate-draw max-sm:hidden" />
+        </g>
+      </svg>
+      <p className="absolute -right-[8%] max-sm:hidden top-[49.5%] whitespace-nowrap text-xs font-medium text-marca">11 campos de visão</p>
+    </>
   );
 }
